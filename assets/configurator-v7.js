@@ -32,7 +32,28 @@ host.querySelectorAll('button[data-model],button[data-garment],button[data-color
 host.querySelector('select').onchange=e=>{st.p=Number(e.target.value);render()};
 const portrait=host.querySelector('.v7-model');if(portrait){portrait.onerror=()=>{portrait.onerror=null;portrait.style.visibility='hidden';host.querySelector('.v7-preview').setAttribute('aria-label','Portrait unavailable for this combination');};
 unwrap(portrait);}
-detail.innerHTML='<p class="v7-note">'+(!portraitUrl?'The selected garment has no approved model image yet. ':'')+(verified?'Partner variant verified. Review size and order details on product page.':'Visual preview only — this garment/colour is not confirmed by SP Print. Request availability before ordering.')+'</p>';
+const warning=(!portraitUrl?'The selected garment has no approved model image yet. ':'')+(verified?'Partner variant verified.':'Visual preview only — availability, print dimensions and colour require SP Print confirmation.');
+if(slug){
+ const isChild=st.m>=2;
+ const sizes=isChild?['4–6 years','7–8 years','9–10 years','11–12 years','13–14 years']:(p.sizes||[]);
+ detail.innerHTML='<h2>'+esc(p.title)+'</h2><p class="v7-note">'+warning+'</p><label for="v7-size">Size</label><select id="v7-size"><option value="">Choose size</option>'+sizes.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select><label for="v7-qty">Quantity</label><input id="v7-qty" type="number" min="1" max="99" value="1"><button type="button" id="v7-enquiry">Request quote by email</button><p id="v7-status" role="status"></p><p class="v7-note">No payment is taken. Sizes, stock, price and print location are subject to printer confirmation.</p>';
+ detail.querySelector('#v7-enquiry').onclick=()=>{
+  const size=detail.querySelector('#v7-size').value,qty=Number(detail.querySelector('#v7-qty').value),msg=detail.querySelector('#v7-status');
+  if(!size||!Number.isInteger(qty)||qty<1||qty>99){msg.textContent='Select a size and quantity between 1 and 99.';return}
+  const body=['Dave Ferry Motors – quote request','Design: '+p.title,'Product ID: '+p.id,'Model: '+m.name,'Garment: '+g.label,'Colour: '+c.label,'Size: '+size,'Quantity: '+qty,'Print: largest safe chest placement (subject to printer confirmation)','Please confirm availability, printing size, shipping and final price.'].join('\n');
+  const email=window.DFM_ORDER_CONFIG?.enquiryEmail||'contact@spprint.be';
+  location.href='mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent('DFM quote – '+p.id)+'&body='+encodeURIComponent(body);
+ };
+ }else{
+ detail.innerHTML='<p class="v7-note">'+warning+'</p>';
+ }
+ const archive=document.getElementById('dfm3-archive'),more=document.getElementById('dfm3-show-all');
+ if(archive&&more){
+  let expanded=more.getAttribute('aria-expanded')==='true';
+  const draw=()=>{archive.innerHTML=products.slice(1,expanded?products.length:7).map(x=>'<article class="dfm3-card"><a href="/shop/'+encodeURIComponent(x.slug)+'/"><img src="'+esc(x.art)+'" alt="'+esc(x.title)+'" loading="lazy"><h3>'+esc(x.title)+'</h3></a></article>').join('');more.hidden=products.length<=7;more.textContent=expanded?'Show fewer designs':'Show all designs';more.setAttribute('aria-expanded',String(expanded))};
+  more.onclick=()=>{expanded=!expanded;draw()};draw();
+ }
+
 }
 render();
 })();
