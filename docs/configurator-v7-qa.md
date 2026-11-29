@@ -23,3 +23,15 @@
 - Existing partner catalogue marks sizes and checkout as unverified.
 - Print overlay uses conservative preview coordinates, **not** verified physical print dimensions.
 - Product link from staging preview opens the existing production-style product page; ordering is still managed by the old code.
+
+## Integration audit — 2026-11-30
+- [x] Feature branch references shared v7 JS/CSS on homepage and all nine product pages (static HTML inspection).
+- [x] JavaScript parses after print-label and state-persistence changes (static syntax check).
+- [x] Preserve model, garment, colour, motorcycle, size and quantity in URL.
+- [x] Respect `fullPrint` metadata to avoid duplicated printed brand text.
+- [x] Hide overlay when selected garment has no portrait asset.
+- [ ] Verify approved portraits and actual image paths for all 4 x 3 x 5 variants; current child SVG placeholders do not meet the photo requirement.
+- [ ] Real-device visual QA, console/network errors and order-email checks.
+- [ ] Supplier verification and safe physical print area calibration.
+
+**Release decision:** HOLD. Static code checks are not a substitute for browser tests, and draft PR must not be merged.
