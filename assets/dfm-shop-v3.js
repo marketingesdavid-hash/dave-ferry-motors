@@ -183,6 +183,10 @@ function installPrintCss(){const style=document.createElement('style');style.tex
  .dfm41-editor .dfm3-print-controls button{min-height:30px;min-width:0;padding:2px 4px}
 }
 
+/* v4.3: all colour variants retain exactly the same portrait canvas. */
+.dfm3-portrait{position:relative;width:100%;aspect-ratio:596/653;overflow:hidden;background:#fff}
+.dfm3-portrait>.dfm3-base{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;max-width:none;max-height:none;transform:none}
+.dfm3-stage{margin-inline:auto}
 /* v4.2: portrait-first mobile layout */
 .dfm3-garments button{background:#263a2c;color:#f5e5c5;border-color:#728b70}
 .dfm3-garments button[aria-pressed="true"]{background:#a2d49c;color:#172017;border-color:#a2d49c}
@@ -269,9 +273,21 @@ function jakeTshirtPortrait(c,src){
  const request=Promise.all([decodedPhoto(src),decodedPhoto(reference)]).then(([shirt,hood])=>{
   const cv=document.createElement('canvas');cv.width=596;cv.height=653;const ctx=cv.getContext('2d');ctx.drawImage(shirt,0,0,596,653);
   // Head only; the original T-shirt neck, collar, body and calibrated chest stay in place.
-  const patch=document.createElement('canvas');patch.width=180;patch.height=180;const pc=patch.getContext('2d');
-  pc.drawImage(hood,210,0,180,180,0,0,180,180);
-  pc.globalCompositeOperation='destination-in';const fade=pc.createLinearGradient(0,0,0,180);fade.addColorStop(0,'#fff');fade.addColorStop(.95,'#fff');fade.addColorStop(1,'transparent');pc.fillStyle=fade;pc.fillRect(0,0,180,180);
+  // Feather the replacement only around Jake's face and hair. Never paste
+  // the hoodie neckline, drawstrings or collar over the T-shirt collar.
+  const patch=document.createElement('canvas');patch.width=180;patch.height=180;
+  const pc=patch.getContext('2d');pc.drawImage(hood,210,0,180,180,0,0,180,180);
+  pc.globalCompositeOperation='destination-in';
+  const mask=pc.createRadialGradient(90,69,55,90,69,100);
+  mask.addColorStop(0,'rgba(255,255,255,1)');
+  mask.addColorStop(.72,'rgba(255,255,255,1)');
+  mask.addColorStop(1,'rgba(255,255,255,0)');
+  pc.fillStyle=mask;pc.fillRect(0,0,180,180);
+  // Clip away the lower neck completely, with a soft transition above collar.
+  pc.globalCompositeOperation='destination-in';
+  const neckFade=pc.createLinearGradient(0,125,0,158);
+  neckFade.addColorStop(0,'#fff');neckFade.addColorStop(1,'rgba(255,255,255,0)');
+  pc.fillStyle=neckFade;pc.fillRect(0,0,180,158);
   ctx.drawImage(patch,204,12);return cv.toDataURL('image/webp',.96);
  }).catch(err=>{jakePortraitCache.delete(c.key);throw err});
  jakePortraitCache.set(c.key,request);return request;
