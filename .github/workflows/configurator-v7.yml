@@ -1,0 +1,23 @@
+name: Configurator v7 smoke tests
+on:
+  pull_request:
+    paths:
+      - 'assets/configurator-*'
+      - 'assets/dfm-catalog-v3.js'
+      - 'index.html'
+      - 'shop/**'
+      - 'tests/configurator-v7.test.cjs'
+      - '.github/workflows/configurator-v7.yml'
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Static integration and safety checks
+        run: node --test tests/configurator-v7.test.cjs
