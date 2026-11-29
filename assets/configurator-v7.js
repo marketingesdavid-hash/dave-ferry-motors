@@ -14,14 +14,15 @@ const garment=g.id;
 const key=m.id+'-'+garment+'-'+c.id;
 return ['white','gray'].includes(c.id)?'/assets/models-v41-light/'+key+'.webp?v=412':['khaki','burgundy'].includes(c.id)?'/assets/models-v32/'+key+'.webp?v=40':'/assets/dfm-model-'+key+'.svg';};
 const srcToData=new Map();
-const fallback='/assets/dfm-child-model.svg';
 function remember(){const q=new URLSearchParams(location.search);q.set('model',cfg.models[st.m].id);q.set('garment',cfg.garments[st.g].id);q.set('color',cfg.colors[st.c].id);q.set('motor',products[st.p].slug);history.replaceState(null,'',location.pathname+'?'+q+location.hash)}
 async function unwrap(img){const src=img.getAttribute('src');if(!src?.endsWith('.svg'))return;
 try{let pending=srcToData.get(src);if(!pending){pending=fetch(src).then(r=>r.text()).then(s=>s.match(/href="(data:image\/(?:webp|png|jpeg);base64,[^"]+)"/i)?.[1]||src);srcToData.set(src,pending)}const url=await pending;if(img.getAttribute('src')===src)img.src=url}catch(e){console.warn('Portrait failed',e)}}
-const chest={jack:[.32,.37,.36,.25],sophie:[.35,.37,.3,.22],child:[.34,.38,.32,.23],girl:[.34,.38,.32,.23]};
+// Chest zones calibrated in legacy v3 on a 596 x 653 portrait, not physical print sizes.
+const chest={jack:{tshirt:[188,238,220,168],hoodie:[180,244,236,166]},sophie:{tshirt:[209,240,179,137],hoodie:[205,244,187,154]},child:{tshirt:[202,248,190,150]},girl:{tshirt:[202,248,190,150]}};
+const frame={w:596,h:653};
 function render(){
 const m=cfg.models[st.m],g=cfg.garments[st.g],c=cfg.colors[st.c],p=products[st.p];
-const box=chest[m.id],ink=['black','khaki','burgundy'].includes(c.id)?'#f5e9d0':'#1d1e1b';
+const raw=chest[m.id]?.[g.id],box=raw?.map((v,i)=>v/(i%2===0?frame.w:frame.h)),ink=['black','khaki','burgundy'].includes(c.id)?'#f5e9d0':'#1d1e1b';
 const title=p.info||p.title;const portraitUrl=photo(m,g,c);
 const label=(arr,type,current)=>arr.map((x,i)=>'<button type="button" data-'+type+'="'+i+'" aria-pressed="'+(i===current)+'">'+esc(x.label||x.name)+'</button>').join('');
 const target=new URL('/shop/'+p.slug+'/',location.origin);target.search=new URLSearchParams({model:m.id,garment:g.id,color:c.id}).toString();
