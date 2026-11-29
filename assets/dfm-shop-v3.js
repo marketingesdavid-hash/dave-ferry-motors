@@ -248,10 +248,10 @@ function childPortrait(c){
   const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const cx=cv.getContext('2d');cx.drawImage(im,0,0);
   const mask=document.createElement('canvas');mask.width=cv.width;mask.height=cv.height;const mc=mask.getContext('2d');mc.scale(cv.width/400,cv.height/438);mc.fillStyle='white';mc.beginPath();
   const poly=[[168,130],[155,138],[127,149],[112,165],[86,229],[110,244],[133,249],[133,304],[119,391],[142,399],[251,400],[276,393],[261,301],[262,248],[284,240],[311,228],[285,166],[271,152],[239,139],[229,130],[223,144],[202,152],[182,147]];
-  poly.forEach(([x,y],i)=>i?mc.lineTo(x,y):mc.moveTo(x,y));mc.closePath();mc.fill();
+  poly.forEach(([x,y],i)=>i?mc.lineTo(x,y):mc.moveTo(x,y));mc.closePath();mc.fill();mc.lineJoin='round';mc.lineWidth=12;mc.stroke();
   const data=cx.getImageData(0,0,cv.width,cv.height), a=data.data, m=mc.getImageData(0,0,cv.width,cv.height).data;
   const rgb=c.hex.length===4?[255,255,255]:[1,3,5].map(i=>parseInt(c.hex.slice(i,i+2),16));
-  for(let i=0;i<a.length;i+=4){if(!m[i+3])continue;const hi=Math.max(a[i],a[i+1],a[i+2]),lo=Math.min(a[i],a[i+1],a[i+2]),lum=(a[i]+a[i+1]+a[i+2])/3;const weight=Math.max(0,Math.min(1,(82-hi)/30))*Math.max(0,Math.min(1,(26-hi+lo)/12))*m[i+3]/255;for(let j=0;j<3;j++){const target=Math.max(0,Math.min(255,rgb[j]+(lum-30)*1.6));a[i+j]=Math.round(a[i+j]*(1-weight)+target*weight)}}
+  for(let i=0;i<a.length;i+=4){if(!m[i+3])continue;const hi=Math.max(a[i],a[i+1],a[i+2]),lo=Math.min(a[i],a[i+1],a[i+2]),lum=(a[i]+a[i+1]+a[i+2])/3;const darkness=Math.max(0,Math.min(1,(165-hi)/75));const neutral=Math.max(0,Math.min(1,(48-(hi-lo))/25));const weight=darkness*neutral*m[i+3]/255;for(let j=0;j<3;j++){const target=Math.max(0,Math.min(255,rgb[j]+(lum-30)*1.6));a[i+j]=Math.round(a[i+j]*(1-weight)+target*weight)}}
   cx.putImageData(data,0,0);return cv.toDataURL('image/webp',.9);
  });childPhotoCache.set(c.key,request);return request;
 }
