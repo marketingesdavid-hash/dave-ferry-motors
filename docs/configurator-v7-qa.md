@@ -1,0 +1,25 @@
+# Dave Ferry Motors v7 acceptance gates
+
+**Status: DRAFT — not ready for main.** The isolated preview page is `/configurator-v7-preview.html` on the feature branch only.
+
+## Blocking issues
+- [ ] Replace legacy girl SVG with approved Emma photo (image is not currently uploaded as a GitHub asset).
+- [ ] Confirm Jake, Sophie, Ben, Emma photographic identity is constant across all garments.
+- [ ] Create separate genuine crewneck assets; never display hoodie in place of crewneck.
+- [ ] Verify hoodies show hood and kangaroo pocket.
+- [ ] Replace mixed SVG / WebP / client recoloring with validated garment-mask pipeline.
+- [ ] Verify white has no black collar/sleeve fringe; five colors remain aligned.
+- [ ] Validate actual SP Print availability, size chart, print dimensions; checkout stays disabled until verified.
+- [ ] Integrate shared renderer into homepage and every product page without breaking existing order enquiry, SEO or collection.
+- [ ] Test mobile viewport heights, keyboard accessibility, touch and no horizontal overflow.
+- [ ] Confirm print art is opaque inside motorcycle and background transparent; validate safe print box per garment.
+- [ ] Measure JS and image payload before/after; compare CWV and console errors.
+- [ ] Verify all product pages and sitemap/canonical/structured data before merging.
+
+## Current implementation limitations
+- Preview is not connected to production pages.
+- Current model photo lookup can point to missing variants; error handling hides missing portrait.
+- Crewneck variants do not yet exist.
+- Existing partner catalogue marks sizes and checkout as unverified.
+- Print overlay uses conservative preview coordinates, **not** verified physical print dimensions.
+- Product link from staging preview opens the existing production-style product page; ordering is still managed by the old code.
