@@ -274,7 +274,7 @@ body[data-product] .dfm3-zoom-trigger .dfm3-art{max-height:420px}
 <span id="shirts"></span><p class="dfm3-label">Dave Ferry Motors · Original riding apparel</p><h1 id="latest-design-title" style="font-size:clamp(1.65rem,4.5vw,3rem);max-width:none;line-height:1.04;margin:.45rem 0 .8rem">Latest motorcycle design</h1>
 <p class="dfm3-muted">Choose your motorcycle, model, garment and colour. Explore the artwork and open the product for sizes and ordering.</p>
 <div class="dfm3-feature"><div id="dfm3-feature-gallery" class="dfm3-gallery"></div><div id="dfm3-feature-detail" class="dfm3-detail"></div></div>
-<div class="dfm3-subhead" id="all-designs"><p class="dfm3-label">The collection</p><h3>All Motorcycle Designs</h3><div id="dfm3-archive" class="dfm3-archive"></div><button type="button" class="dfm3-cta" id="dfm3-show-all" aria-controls="dfm3-archive" aria-expanded="false">Show All Designs</button></div>
+<div class="dfm3-subhead" id="all-designs"><p class="dfm3-label">Explore more</p><h3>Other Motorcycle Designs</h3><div id="dfm3-archive" class="dfm3-archive"></div><button type="button" class="dfm3-cta" id="dfm3-show-all" aria-controls="dfm3-archive" aria-expanded="false">Show All Designs</button></div>
 </section>
 
 <style id="dfm-apparel-2026">
@@ -361,6 +361,19 @@ body[data-product] .dfm3-zoom-trigger .dfm3-art{max-height:420px}
 .dfm3-size-table td,.dfm3-size-table th{border-bottom:1px solid #4d594a;padding:.35rem .25rem;text-align:center}
 .dfm3-size-table thead th{background:#29352a}
 .dfm3-colors{gap:.4rem}.dfm3-color{padding:.45rem .6rem}
+/* Compact homepage configurator: keep the entire model, including the head, visible. */
+@media(max-width:600px){
+body:not([data-product]) #latest-design .dfm3-feature{display:block}
+body:not([data-product]) #latest-design .dfm3-gallery{display:flex;flex-direction:column;gap:.35rem}
+body:not([data-product]) #latest-design .dfm3-photo-column{width:100%;min-width:0;display:flex;justify-content:center}
+body:not([data-product]) #latest-design .dfm3-stage{width:min(100%,310px);max-width:100%}
+body:not([data-product]) #latest-design .dfm3-portrait{aspect-ratio:596/653}
+body:not([data-product]) #latest-design .dfm3-options-column{width:100%;min-width:0}
+body:not([data-product]) #latest-design .dfm3-options-title{margin:.2rem 0}
+body:not([data-product]) #latest-design .dfm3-garments,
+body:not([data-product]) #latest-design .dfm3-mini-models,
+body:not([data-product]) #latest-design .dfm3-colors{margin:.2rem 0 .4rem}
+}
 </style><script src="/assets/dfm-catalog-v3.js?v=413"></script><script src="/assets/dfm-shop-v3.js?v=419"></script>
 <section class="wrap" id="videos"><p class="eyebrow">Fresh from TikTok</p><h2>Motorcycle Films</h2><p>Discover our latest motorcycle films and swipe through the Dave Ferry Motors TikTok collection.</p><div class="tiktok-gallery-area"><iframe class="tiktok-profile-embed" title="Dave Ferry Motors TikTok videos" src="https://www.tiktok.com/embed/@dawe.ferry.motors" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="tiktok-embed-fallback"><a class="button" href="https://www.tiktok.com/@dawe.ferry.motors" target="_blank" rel="noopener noreferrer">Explore all TikTok videos ↗</a></p></div><p><a class="button" href="#all-designs">Explore motorcycle designs</a></p></section>
 <section aria-labelledby="music-title" class="wrap" id="music">
