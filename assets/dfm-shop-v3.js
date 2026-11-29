@@ -255,7 +255,24 @@ function childPortrait(c){
   cx.putImageData(data,0,0);return cv.toDataURL('image/webp',.9);
  });childPhotoCache.set(c.key,request);return request;
 }
-function recolorPortrait(m,g,c){if(m.key==='child')return childPortrait(c);const src=modelSource(m,g,c);return src?Promise.resolve(src):Promise.reject(new Error('Missing model preview'))}
+// Use the approved hoodie portrait as Jake's consistent facial reference.
+const jakePortraitCache=new Map();
+function decodedPhoto(src){const im=new Image();im.src=src;return im.decode().then(()=>im)}
+function jakeTshirtPortrait(c,src){
+ if(jakePortraitCache.has(c.key))return jakePortraitCache.get(c.key);
+ const reference=window.DFM_MODELS_V4?.['jack-hoodie-black'];
+ if(!reference)return Promise.reject(new Error('Missing approved Jake reference'));
+ const request=Promise.all([decodedPhoto(src),decodedPhoto(reference)]).then(([shirt,hood])=>{
+  const cv=document.createElement('canvas');cv.width=596;cv.height=653;const ctx=cv.getContext('2d');ctx.drawImage(shirt,0,0,596,653);
+  // Head only; the original T-shirt neck, collar, body and calibrated chest stay in place.
+  const patch=document.createElement('canvas');patch.width=180;patch.height=180;const pc=patch.getContext('2d');
+  pc.drawImage(hood,210,0,180,180,0,0,180,180);
+  pc.globalCompositeOperation='destination-in';const fade=pc.createLinearGradient(0,0,0,180);fade.addColorStop(0,'#fff');fade.addColorStop(.95,'#fff');fade.addColorStop(1,'transparent');pc.fillStyle=fade;pc.fillRect(0,0,180,180);
+  ctx.drawImage(patch,204,12);return cv.toDataURL('image/webp',.96);
+ }).catch(err=>{jakePortraitCache.delete(c.key);throw err});
+ jakePortraitCache.set(c.key,request);return request;
+}
+function recolorPortrait(m,g,c){if(m.key==='child')return childPortrait(c);const src=modelSource(m,g,c);if(!src)return Promise.reject(new Error('Missing model preview'));if(m.key==='jack'&&g.key==='tshirt')return jakeTshirtPortrait(c,src);return Promise.resolve(src)}
 function artwork(p){return '<button type="button" class="dfm3-zoom-trigger" data-zoom aria-label="Enlarge artwork"><img class="dfm3-art" src="'+esc(p.art)+'" alt="'+esc(p.title)+' artwork"><span>Enlarge artwork ⤢</span></button>'}
 const sizeCharts={"women":{"title":"SOL’S 11502 – Imperial Women’s T-shirt","image":"https://spprint.be/image/catalog/meret1.png","rows":[["S",61,41],["M",63,44],["L",65,47],["XL",67,50],["2XL",69,53]]},"men":{"title":"SOL’S 11500 – Imperial Men’s T-shirt","image":"https://spprint.be/image/catalog/meret2.png","rows":[["XS",62,49],["S",70,50],["M",72,53],["L",74,56],["XL",76,59],["2XL",78,62],["3XL",80,64],["4XL",84,68]]},"hoodie":{"title":"SOL’S 13251 – SLAM Unisex Hooded Sweatshirt","image":"https://spprint.be/image/catalog/meret4.png","rows":[["XS",65,48],["S",67,51],["M",69,54],["L",71,57],["XL",73,60],["2XL",75,53]]}};
 function chartTable(chart){return '<div class="dfm3-size-table-wrap"><table class="dfm3-size-table"><caption>'+esc(chart.title)+'</caption><thead><tr><th scope="col">Size</th><th scope="col">Length (cm)</th><th scope="col">Width (cm)</th></tr></thead><tbody>'+chart.rows.map(row=>'<tr><th scope="row">'+esc(row[0])+'</th><td>'+row[1]+'</td><td>'+row[2]+(chart===sizeCharts.hoodie&&row[0]==='2XL'?' *':'')+'</td></tr>').join('')+'</tbody></table><a class="dfm3-foot" href="'+chart.image+'" target="_blank" rel="noopener">Original SP Print measurement diagram ↗</a></div>'}
