@@ -18,3 +18,22 @@
 .v7-link{display:grid;place-items:center;text-decoration:none}
 .v7-note{font-size:12px;color:#ccc}
 @media(max-width:600px){#latest-design .dfm3-feature{display:block}.v7-preview{height:auto;aspect-ratio:596/653}.v7-model{object-fit:contain}.v7-controls{gap:4px}.v7-choice button,.v7-design,.v7-link{min-height:30px}}
+
+/* v7 compact responsive controls: preserve 596:653 print coordinates at all widths. */
+.v7,.v7 *{box-sizing:border-box}
+.v7-controls{min-width:0}
+.v7-choice button,.v7-design,.v7-link{touch-action:manipulation}
+.v7-choice button:focus-visible,.v7-design:focus-visible,.v7-link:focus-visible,#v7-enquiry:focus-visible{outline:3px solid #e8cb85;outline-offset:2px}
+#dfm3-feature-detail label{display:block;margin:10px 0 4px;font-size:13px;font-weight:650}
+#dfm3-feature-detail select,#dfm3-feature-detail input{width:100%;max-width:320px;min-height:40px;padding:8px;background:#1f2720;color:#f5e5c5;border:1px solid #798b72;border-radius:6px}
+#v7-enquiry{display:block;margin-top:12px;padding:11px 16px;min-height:44px;background:#a2d49c;color:#142116;border:0;border-radius:6px;font-weight:700;cursor:pointer}
+#v7-status:not(:empty){padding:8px;color:#ffe0a6}
+@media(max-width:600px){
+ #dfm3-feature-gallery .v7{gap:4px}
+ .v7-controls{gap:3px}
+ .v7-choice{gap:3px}
+ .v7-choice button{font-size:11px;padding:3px;min-height:34px}
+ .v7-design,.v7-link{min-height:34px;font-size:12px}
+ .v7-colors button{min-height:32px}
+ .v7-preview{width:min(100%,calc((100dvh - 275px)*596/653));margin-inline:auto}
+}
