@@ -35,3 +35,6 @@
 - [ ] Supplier verification and safe physical print area calibration.
 
 **Release decision:** HOLD. Static code checks are not a substitute for browser tests, and draft PR must not be merged.
+
+## Approved portrait asset delivery (2026-11-30)
+User approved newly generated Jack, Sophie, Ben and Emma photos. Four 596×653 WebP assets are packaged in `dfm-v7-approved-models.zip` in the ChatGPT conversation; the ZIP is NOT yet in GitHub. Required repository paths: `assets/models-v7/jack-tshirt-black.webp`, `sophie-tshirt-black.webp`, `ben-tshirt-black.webp`, `emma-tshirt-black.webp`. Configurator `child` ID maps to `ben` file. Do NOT merge until the four binary files are uploaded, verified on the branch, and browser QA is green. The GitHub connector can write UTF-8 strings and base64 blobs but cannot directly access local `/mnt/data` binary files. Supplier color/size availability and other garments still require verification.
