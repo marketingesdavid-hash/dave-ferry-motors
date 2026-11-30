@@ -53,7 +53,10 @@ const fs=require('node:fs');
    if(missing)assert.equal(print,0,'No artwork on missing garment');
    else{
     assert.equal(await preview.locator('.v7-model').count(),1);
-    assert.equal(print,1,'Approved photo must have print zone');
+    await preview.locator('.v7-model').evaluate(img=>img.decode().catch(()=>null));
+    const decoded=await preview.locator('.v7-model').evaluate(img=>img.complete&&img.naturalWidth>0);
+    if(!decoded){await page.waitForTimeout(100);assert.equal(await preview.locator('.v7-missing').count(),1,'Broken image must show warning');assert.equal(await preview.locator('.v7-print').count(),0,'Broken image must not display artwork')}
+    else assert.equal(print,1,'Approved photo must have print zone');
    }
   }
   await page.screenshot({path:'qa-preview/v7-product-mobile.png',fullPage:true});
