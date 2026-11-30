@@ -60,7 +60,16 @@ const fs=require('node:fs');
    }
   }
   await page.screenshot({path:'qa-preview/v7-product-mobile.png',fullPage:true});
-  assert.deepEqual(errors,[],'No uncaught JavaScript errors');
+  // Each product page must mount its own canonical design, not the first catalog item.
+  const catalog=await page.evaluate(()=>window.DFM_CATALOG.map(x=>({slug:x.slug,title:x.title})));
+  for(const item of catalog){
+   await page.goto(base+'/shop/'+item.slug+'/',{waitUntil:'domcontentloaded'});
+   await page.locator('#dfm3-feature-gallery .v7-design').waitFor();
+   assert.equal(await page.locator('.v7-design option:checked').textContent(),item.title);
+   assert.equal(await page.locator('#dfm3-feature-detail h2').textContent(),item.title);
+   assert.match(await page.locator('.v7-link').getAttribute('href'),new RegExp('/shop/'+item.slug+'/'));
+  }
+    assert.deepEqual(errors,[],'No uncaught JavaScript errors');
   console.log('PASS: v7 mobile controls, URL, product choices, safe missing-asset behavior');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
