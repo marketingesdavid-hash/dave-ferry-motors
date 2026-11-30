@@ -2,7 +2,7 @@
    Availability is NOT verified: never enable checkout from this list alone. */
 window.DFM_V7={
   models:[
-    {id:"jack",name:"Jake",label:"Man"},
+    {id:"jack",name:"Jack",label:"Man"},
     {id:"sophie",name:"Sophie",label:"Woman"},
     {id:"child",name:"Ben",label:"Boy"},
     {id:"girl",name:"Emma",label:"Girl"}
