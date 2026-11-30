@@ -9,7 +9,7 @@ const product=products.find(p=>p.slug===slug)||products[0];
 const choose=(arr,k,defaultIndex=0)=>{const i=arr.findIndex(x=>x.id===params.get(k));return i>=0?i:defaultIndex};
 let st={m:choose(cfg.models,'model'),g:choose(cfg.garments,'garment'),c:choose(cfg.colors,'color'),p:Math.max(0,products.findIndex(p=>p.slug===(params.get('motor')||product.slug))),size:params.get('size')||'',qty:Math.min(99,Math.max(1,Number(params.get('qty'))||1))};
 
-const photo=(m,g,c)=>{if(g.id==='crewneck')return null;if(['child','girl'].includes(m.id)&&g.id!=='tshirt')return null;if(g.id==='tshirt'&&c.id==='black')return '/assets/models-v7/'+(m.id==='child'?'ben':m.id)+'-tshirt-black.webp';if(m.id==='child'||m.id==='girl')return null;
+const photo=(m,g,c)=>{if(g.id==='crewneck')return null;if(['child','girl'].includes(m.id)&&g.id!=='tshirt')return null;if(m.id==='child'||m.id==='girl')return null;
 const garment=g.id;
 const key=m.id+'-'+garment+'-'+c.id;
 return ['white','gray'].includes(c.id)?'/assets/models-v41-light/'+key+'.webp?v=412':['khaki','burgundy'].includes(c.id)?'/assets/models-v32/'+key+'.webp?v=40':'/assets/dfm-model-'+key+'.svg';};
