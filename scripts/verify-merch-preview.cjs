@@ -1,51 +1,48 @@
-// Validate the current static shop, including all pre-rendered v3.2 variants.
+// Browser regression for the shared v7 configurator. Unapproved assets are explicit placeholders.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
- const page=await browser.newPage({viewport:{width:1280,height:1000}});
- await page.addInitScript(()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{window.__copied=t}},configurable:true})});
- await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8000/')?r.continue():r.abort());
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
- const base='http://127.0.0.1:8000';
- const gallery=page.locator('#dfm3-feature-gallery');
- const labels=['Jack','Sophie','George','Emma'],keys=['jack','sophie','george','emma'],garments=['T-shirt','Hoodie'],gkeys=['tshirt','hoodie'],colours=['Black','White','Grey','Military Green','Burgundy'],ckeys=['black','white','gray','khaki','burgundy'];
- const pick=async(sel,i)=>{await gallery.locator(sel).nth(i).click();await page.waitForFunction(({sel,i})=>{const g=document.querySelector('#dfm3-feature-gallery');return !g.hasAttribute('aria-busy')&&g.querySelectorAll(sel)[i]?.getAttribute('aria-pressed')==='true'},{sel,i});};
- const read=()=>gallery.evaluate(el=>{const portrait=el.querySelector('.dfm3-portrait'),img=portrait.querySelector('.dfm3-base'),print=portrait.querySelector('.dfm3-print'),r=portrait.getBoundingClientRect(),p=print.getBoundingClientRect();return {count:portrait.querySelectorAll('.dfm3-base').length,src:img.src,loaded:img.complete&&img.naturalWidth===596&&img.naturalHeight===653,coords:[(p.left+p.width/2-r.left)/r.width,(p.top-r.top)/r.height,p.width/r.width,p.height/r.height],counter:el.querySelector('.dfm3-stage-counter').textContent,printSrc:print.querySelector('img').getAttribute('src')}});
- fs.mkdirSync('qa-preview',{recursive:true});
- let reference;
- for(const [route,viewport,tag] of [['/index.html',{width:1280,height:1000},'desktop'],['/index.html',{width:390,height:844},'mobile'],['/shop/nsu-500-1t-1930/?model=sophie&garment=hoodie&color=burgundy',{width:390,height:844},'product']]){
-  await page.setViewportSize(viewport);
-  await page.goto(base+route,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>{const g=document.querySelector('#dfm3-feature-gallery');return g.querySelectorAll('[data-color]').length===5&&!g.hasAttribute('aria-busy')});
-  if(tag==='product')assert.equal((await read()).counter,'Sophie · Burgundy Hoodie · preview');
-  const initialPrint=(await read()).printSrc;
-  for(let g=0;g<2;g++)for(let m=0;m<4;m++){
-   await pick('[data-garment]',g);await pick('[data-model]',m);
-   const unique=new Set();
-   for(let c=tag==='desktop'?0:3;c<5;c++){
-    await pick('[data-color]',c);const data=await read();
-    assert.equal(data.count,1);assert.ok(data.loaded);
-    assert.equal(data.counter,labels[m]+' · '+colours[c]+' '+garments[g]+(c>=3?' · preview':''));
-    if(c===1||c===2||m===2&&g===1)assert.ok(data.src.includes('/assets/models-v41-light/'+keys[m]+'-'+gkeys[g]+'-'+ckeys[c]+'.webp?v=412'));else if(c>=3)assert.ok(data.src.includes('/assets/models-v32/'+keys[m]+'-'+gkeys[g]+'-'+ckeys[c]+'.webp?v=40'));
-    else assert.ok(data.src.startsWith('data:image/'));
-    if(!reference)reference=data.coords;data.coords.forEach((v,j)=>assert.ok(Math.abs(v-reference[j])<.003,'Print anchor/width changed'));
-    assert.equal(data.printSrc,initialPrint,'Motorcycle art changed when only garment colour changed');
-    unique.add(data.src);
-    if(c>=3)await gallery.locator('.dfm3-portrait').screenshot({path:'qa-preview/'+tag+'-'+g+'-'+m+'-'+c+'.png'});
-   }
-   assert.equal(unique.size,tag==='desktop'?5:2,'Colour previews must be distinct');
-  }
-  if(tag==='product'){
-   await page.locator('#dfm3-size-home').selectOption('M');
-   await page.locator('[data-action="copy"]').click();
-   await page.waitForFunction(()=>window.__copied?.includes('Colour: Burgundy'));
-   assert.ok((await page.evaluate(()=>window.__copied)).includes('Size: M'));
-  }
- }
- assert.deepEqual(errors,[],'Page JavaScript error');
- console.log('PASS: 40 desktop, 16 mobile, 16 product combinations; static images decoded, same print rectangle, colour order copy.');
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const base='http://127.0.0.1:8000';
+  fs.mkdirSync('qa-preview',{recursive:true});
+  await page.goto(base+'/index.html',{waitUntil:'networkidle'});
+  const gallery=page.locator('#dfm3-feature-gallery');
+  await gallery.locator('.v7-preview').waitFor();
+  assert.equal(await gallery.locator('[data-model]').count(),4);
+  assert.equal(await gallery.locator('[data-garment]').count(),3);
+  assert.equal(await gallery.locator('[data-color]').count(),5);
+  assert.equal(await gallery.locator('.v7-design option').count(),9);
+  await gallery.locator('[data-model="1"]').click();
+  await gallery.locator('[data-garment="1"]').click();
+  await gallery.locator('[data-color="4"]').click();
+  assert.equal(await gallery.locator('[data-model="1"]').getAttribute('aria-pressed'),'true');
+  assert.match(page.url(),/model=sophie/);
+  assert.match(page.url(),/color=burgundy/);
+  await gallery.screenshot({path:'qa-preview/v7-mobile.png'});
+  const href=await gallery.locator('.v7-link').getAttribute('href');
+  assert.match(href,/model=sophie/);
+  await page.goto(base+href,{waitUntil:'networkidle'});
+  assert.equal(await page.locator('#v7-qty').inputValue(),'1');
+  await page.locator('#v7-size').selectOption('M');
+  await page.locator('#v7-qty').fill('2');
+  await page.locator('#v7-qty').dispatchEvent('change');
+  await page.locator('[data-color="0"]').click();
+  assert.equal(await page.locator('#v7-size').inputValue(),'M');
+  assert.equal(await page.locator('#v7-qty').inputValue(),'2');
+  assert.match(page.url(),/size=M/);
+  await page.locator('#v7-enquiry').click();
+  assert.equal(await page.locator('#v7-status').textContent(),'');
+  await page.locator('[data-model="3"]').click();
+  assert.equal(await page.locator('.v7-missing').count(),1,'Unapproved Emma photo must not be fabricated');
+  assert.equal(await page.locator('.v7-print').count(),0);
+  await page.locator('[data-garment="2"]').click();
+  assert.equal(await page.locator('.v7-missing').count(),1,'Crewneck must not be misrepresented');
+  await page.screenshot({path:'qa-preview/v7-product-mobile.png',fullPage:true});
+  assert.deepEqual(errors,[],'No uncaught JavaScript errors');
+  console.log('PASS: v7 mobile controls, URL, product choices, safe missing-asset behavior');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
