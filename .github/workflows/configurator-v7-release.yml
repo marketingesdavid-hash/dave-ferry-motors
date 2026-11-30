@@ -1,0 +1,17 @@
+name: Configurator v7 release gate
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'assets/models-v7/**'
+      - 'scripts/verify-v7-release.cjs'
+      - '.github/workflows/configurator-v7-release.yml'
+jobs:
+  verify-approved-portraits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/verify-v7-release.cjs
