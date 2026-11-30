@@ -41,6 +41,21 @@ const fs=require('node:fs');
   assert.equal(await page.locator('.v7-print').count(),0);
   await page.locator('[data-garment="2"]').click();
   assert.equal(await page.locator('.v7-missing').count(),1,'Crewneck must not be misrepresented');
+  // Every model/garment/colour combination must be safe and never render
+  // a print without a portrait. Missing approved images remain a release blocker.
+  for(let m=0;m<4;m++)for(let g=0;g<3;g++)for(let c=0;c<5;c++){
+   await page.locator('[data-model="'+m+'"]').click();
+   await page.locator('[data-garment="'+g+'"]').click();
+   await page.locator('[data-color="'+c+'"]').click();
+   const preview=page.locator('.v7-preview');
+   const missing=await preview.locator('.v7-missing').count();
+   const print=await preview.locator('.v7-print').count();
+   if(missing)assert.equal(print,0,'No artwork on missing garment');
+   else{
+    assert.equal(await preview.locator('.v7-model').count(),1);
+    assert.equal(print,1,'Approved photo must have print zone');
+   }
+  }
   await page.screenshot({path:'qa-preview/v7-product-mobile.png',fullPage:true});
   assert.deepEqual(errors,[],'No uncaught JavaScript errors');
   console.log('PASS: v7 mobile controls, URL, product choices, safe missing-asset behavior');
