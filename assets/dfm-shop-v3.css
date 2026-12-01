@@ -181,3 +181,7 @@ body[data-product] .dfm3-zoom-trigger .dfm3-art{max-height:420px}
 .dfm3-size-table td,.dfm3-size-table th{border-bottom:1px solid #4d594a;padding:.35rem .25rem;text-align:center}
 .dfm3-size-table thead th{background:#29352a}
 .dfm3-colors{gap:.4rem}.dfm3-color{padding:.45rem .6rem}
+
+/* Fixed portrait geometry: colour changes only cloth pixels. */
+.dfm3-portrait>img.dfm3-base{width:100%;height:100%;object-fit:contain;object-position:50% 50%}
+.dfm3-portrait .dfm3-print-name{text-align:center;white-space:nowrap;overflow-wrap:normal}

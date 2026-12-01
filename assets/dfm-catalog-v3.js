@@ -3,8 +3,8 @@ window.DFM_CATALOG=[
   {
     "key": "shotgun",
     "title": "Royal Enfield Shotgun 650 – 2026",
-    "art": "/assets/print-v1/royal-enfield-shotgun-650-2026.webp",
-    "print": "/assets/print-v1/royal-enfield-shotgun-650-2026.webp",
+    "art": "/assets/print-v1/royal-enfield-shotgun-650-2026-small-text.webp",
+    "print": "/assets/print-v1/royal-enfield-shotgun-650-2026-small-text.webp",
     "info": "ROYAL ENFIELD SHOTGUN 650 – 2026",
     "story": "Polished aluminium and brass custom by Wannabe-Choppers / Enrico de Haas, Germany. Based on our own Bigtwin show footage; model and build year verified on the exhibition placard.",
     "fullPrint": true,
@@ -56,8 +56,8 @@ window.DFM_CATALOG=[
   {
     "key": "vintage-v-twin",
     "title": "Vintage V-Twin",
-    "art": "/assets/print-v1/vintage-v-twin.webp",
-    "print": "/assets/print-v1/vintage-v-twin.webp",
+    "art": "/assets/print-v1/vintage-v-twin-small-text.webp",
+    "print": "/assets/print-v1/vintage-v-twin-small-text.webp",
     "info": "VINTAGE V-TWIN",
     "story": "Vintage V-twin motorcycle with a polished metal tank, brown leather saddles and black girder forks, illustrated from our own exhibition footage. Manufacturer, model and year remain unconfirmed.",
     "fullPrint": true,

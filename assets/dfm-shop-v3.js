@@ -23,7 +23,7 @@ const portraitCache=new Map(),baseCache=new Map();
 const frame={w:596,h:653};
 // Conservative visual chest rectangles, calibrated against the preserved photos.
 // Coordinates reference the 596 × 653 portrait, not physical manufacturing dimensions.
-const safeChest={jack:{tshirt:[188,238,220,168],hoodie:[180,244,236,166]},sophie:{tshirt:[209,240,179,137],hoodie:[205,244,187,154]},george:{tshirt:[164,239,268,177],hoodie:[165,244,266,181]},emma:{tshirt:[191,239,214,150],hoodie:[185,247,226,164]}};
+const safeChest={jack:{tshirt:[188,262,220,142],hoodie:[180,244,236,166]},sophie:{tshirt:[209,286,179,137],hoodie:[205,286,187,137]},george:{tshirt:[164,239,268,177],hoodie:[165,244,266,181]},emma:{tshirt:[191,239,214,150],hoodie:[185,247,226,164]}};
 function chestArea(m,g){return ['child','girl'].includes(m.key)?[202,248,190,150]:safeChest[m.key][g.key]}
 const printBase={w:200/1.2,h:110},limits={min:.5,max:1.8};
 const bounded=(v,min,max)=>Math.max(min,Math.min(max,v));
@@ -51,7 +51,7 @@ function installPrintCss(){const style=document.createElement('style');style.tex
 .dfm3-quick-product{display:block!important;width:100%;margin-top:.65rem}
 .dfm3-feature>.dfm3-detail{margin:1rem 0 0}
 .dfm3-portrait .dfm3-print{pointer-events:none}
-.dfm3-portrait .dfm3-print-name{font-size:calc(1.15cqw * var(--print-scale,1))}
+.dfm3-portrait .dfm3-print-name{font-size:calc(1.15cqw * var(--print-scale,1));text-align:center;white-space:nowrap;overflow-wrap:normal}
 .dfm3-portrait .dfm3-print-domain{font-size:calc(.87cqw * var(--print-scale,1))}
 .dfm3-portrait .dfm3-nsu-print .dfm3-print-name{font-size:calc(1.08cqw * var(--print-scale,1))}
 .dfm3-portrait .dfm3-nsu-print .dfm3-print-domain{font-size:calc(.84cqw * var(--print-scale,1))}
@@ -217,8 +217,11 @@ function installPrintCss(){const style=document.createElement('style');style.tex
 }
 `;document.body.appendChild(style)}
 installPrintCss();
-function correctedPhoto(m,g,c){return ['white','gray'].includes(c.key)||m.key==='george'&&g.key==='hoodie'}
-function modelSource(m,g,c){if(m.key==='child')return '/assets/dfm-child-model.svg';if(m.key==='girl')return '/assets/dfm-girl-model.svg';c=c||{key:'black'};const key=m.key+'-'+g.key+'-'+c.key;return correctedPhoto(m,g,c)?'/assets/models-v41-light/'+key+'.webp?v=412':['khaki','burgundy'].includes(c.key)?'/assets/models-v32/'+key+'.webp?v=40':'/assets/dfm-model-'+key+'.svg';}
+function modelSource(m,g,c){
+ if(m.key==='child')return '/assets/dfm-child-model.svg';
+ if(m.key==='girl')return '/assets/dfm-girl-model.svg';
+ return '/assets/models-consistent-v1/'+m.key+'-'+g.key+'.webp';
+}
 // Images are stored as compact base64 WebP/PNG wrapped in local SVG text files.
 // Some browsers block nested raster rendering inside SVG <img>; unwrap on load.
 const imageUrlCache=new Map();
@@ -259,40 +262,38 @@ function childPortrait(c){
   cx.putImageData(data,0,0);return cv.toDataURL('image/webp',.9);
  });childPhotoCache.set(c.key,request);return request;
 }
-// Use the approved hoodie portrait as Jake's consistent facial reference.
-const jakePortraitCache=new Map();
+// Each adult garment uses ONE portrait for all colours. Only cloth pixels change.
+const consistentPortraitCache=new Map();
 function resolvePortrait(src){
- if(!src.startsWith('/assets/dfm-model-'))return Promise.resolve(src);
- let request=imageUrlCache.get(src);if(!request){request=fetch(src,{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('Portrait unavailable');return r.text()}).then(svg=>{const m=svg.match(/href="(data:image\/webp;base64,[^"]+)"/);if(!m)throw Error('Invalid portrait');return m[1]});imageUrlCache.set(src,request);request.catch(()=>imageUrlCache.delete(src))}return request;
+ if(!src.endsWith('.svg'))return Promise.resolve(src);
+ let request=imageUrlCache.get(src);
+ if(!request){request=fetch(src,{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('Portrait unavailable');return r.text()}).then(svg=>svg.match(/href="(data:image\/(?:webp|png|jpeg);base64,[^"]+)"/)?.[1]||src);imageUrlCache.set(src,request)}
+ return request;
 }
 async function decodedPhoto(src){const im=new Image();im.src=await resolvePortrait(src);await im.decode();return im}
-function jakeTshirtPortrait(c,src){
- if(jakePortraitCache.has(c.key))return jakePortraitCache.get(c.key);
- const reference='/assets/dfm-model-jack-hoodie-black.svg';
- if(!reference)return Promise.reject(new Error('Missing approved Jake reference'));
- const request=Promise.all([decodedPhoto(src),decodedPhoto(reference)]).then(([shirt,hood])=>{
-  const cv=document.createElement('canvas');cv.width=596;cv.height=653;const ctx=cv.getContext('2d');ctx.drawImage(shirt,0,0,596,653);
-  // Head only; the original T-shirt neck, collar, body and calibrated chest stay in place.
-  // Feather the replacement only around Jake's face and hair. Never paste
-  // the hoodie neckline, drawstrings or collar over the T-shirt collar.
-  const patch=document.createElement('canvas');patch.width=180;patch.height=180;
-  const pc=patch.getContext('2d');pc.drawImage(hood,210,0,180,180,0,0,180,180);
-  pc.globalCompositeOperation='destination-in';
-  const mask=pc.createRadialGradient(90,69,55,90,69,100);
-  mask.addColorStop(0,'rgba(255,255,255,1)');
-  mask.addColorStop(.72,'rgba(255,255,255,1)');
-  mask.addColorStop(1,'rgba(255,255,255,0)');
-  pc.fillStyle=mask;pc.fillRect(0,0,180,180);
-  // Clip away the lower neck completely, with a soft transition above collar.
-  pc.globalCompositeOperation='destination-in';
-  const neckFade=pc.createLinearGradient(0,125,0,158);
-  neckFade.addColorStop(0,'#fff');neckFade.addColorStop(1,'rgba(255,255,255,0)');
-  pc.fillStyle=neckFade;pc.fillRect(0,0,180,158);
-  ctx.drawImage(patch,204,12);return cv.toDataURL('image/webp',.96);
- }).catch(err=>{jakePortraitCache.delete(c.key);throw err});
- jakePortraitCache.set(c.key,request);return request;
+const garmentOutlines={
+ 'jack-tshirt':[[110,198],[491,198],[491,594],[110,594]],
+ 'jack-hoodie':[[75,180],[524,180],[524,594],[75,594]],
+ 'sophie-tshirt':[[141,239],[474,239],[474,581],[141,581]],
+ 'sophie-hoodie':[[135,239],[489,239],[489,578],[135,578]]
+};
+function recolorPortrait(m,g,c){
+ if(m.key==='child')return childPortrait(c);
+ const src=modelSource(m,g,c);
+ if(m.key==='girl'){const key='girl-'+c.key;if(consistentPortraitCache.has(key))return consistentPortraitCache.get(key);const request=fetch(src).then(r=>{if(!r.ok)throw Error('Girl portrait unavailable');return r.text()}).then(svg=>{if(c.key!=='black'){const rgb=c.hex.length===4?[255,255,255]:[1,3,5].map(i=>parseInt(c.hex.slice(i,i+2),16));const shade=f=>'#'+rgb.map(v=>Math.round(v*f).toString(16).padStart(2,'0')).join('');svg=svg.replaceAll('#292929',shade(.98)).replaceAll('#080808',shade(.72)).replaceAll('#424242',shade(.83)).replaceAll('#454545',shade(.7))}return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});consistentPortraitCache.set(key,request);return request;}
+ const key=m.key+'-'+g.key+'-'+c.key;
+ if(consistentPortraitCache.has(key))return consistentPortraitCache.get(key);
+ const request=decodedPhoto(src).then(im=>{
+  const cv=document.createElement('canvas');cv.width=596;cv.height=653;const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,596,653);
+  if(c.key!=='black'){
+   const mask=document.createElement('canvas');mask.width=596;mask.height=653;const mc=mask.getContext('2d');const poly=garmentOutlines[m.key+'-'+g.key];mc.beginPath();poly.forEach(([x,y],i)=>i?mc.lineTo(x,y):mc.moveTo(x,y));mc.closePath();mc.fillStyle='#fff';mc.fill();
+   const data=ctx.getImageData(0,0,596,653),a=data.data,alpha=mc.getImageData(0,0,596,653).data;
+   const rgb=c.hex.length===4?[255,255,255]:[1,3,5].map(i=>parseInt(c.hex.slice(i,i+2),16));
+   for(let i=0;i<a.length;i+=4){if(!alpha[i+3])continue;const hi=Math.max(a[i],a[i+1],a[i+2]),lo=Math.min(a[i],a[i+1],a[i+2]),lum=(a[i]+a[i+1]+a[i+2])/3;const weight=Math.max(0,Math.min(1,(150-hi)/40))*Math.max(0,Math.min(1,(40-hi+lo)/18))*alpha[i+3]/255;for(let j=0;j<3;j++){const target=Math.max(0,Math.min(255,rgb[j]*.93+(lum-24)*2));a[i+j]=Math.round(a[i+j]*(1-weight)+target*weight)}}ctx.putImageData(data,0,0);
+  }
+  return cv.toDataURL('image/webp',.94);
+ }).catch(e=>{consistentPortraitCache.delete(key);throw e});consistentPortraitCache.set(key,request);return request;
 }
-function recolorPortrait(m,g,c){if(m.key==='child')return childPortrait(c);const src=modelSource(m,g,c);if(!src)return Promise.reject(new Error('Missing model preview'));if(m.key==='jack'&&g.key==='tshirt')return jakeTshirtPortrait(c,src);return resolvePortrait(src)}
 function artwork(p){return '<button type="button" class="dfm3-zoom-trigger" data-zoom aria-label="Enlarge artwork"><img class="dfm3-art" src="'+esc(p.art)+'" alt="'+esc(p.title)+' artwork"><span>Enlarge artwork ⤢</span></button>'}
 const sizeCharts={"women":{"title":"SOL’S 11502 – Imperial Women’s T-shirt","image":"https://spprint.be/image/catalog/meret1.png","rows":[["S",61,41],["M",63,44],["L",65,47],["XL",67,50],["2XL",69,53]]},"men":{"title":"SOL’S 11500 – Imperial Men’s T-shirt","image":"https://spprint.be/image/catalog/meret2.png","rows":[["XS",62,49],["S",70,50],["M",72,53],["L",74,56],["XL",76,59],["2XL",78,62],["3XL",80,64],["4XL",84,68]]},"hoodie":{"title":"SOL’S 13251 – SLAM Unisex Hooded Sweatshirt","image":"https://spprint.be/image/catalog/meret4.png","rows":[["XS",65,48],["S",67,51],["M",69,54],["L",71,57],["XL",73,60],["2XL",75,53]]}};
 function chartTable(chart){return '<div class="dfm3-size-table-wrap"><table class="dfm3-size-table"><caption>'+esc(chart.title)+'</caption><thead><tr><th scope="col">Size</th><th scope="col">Length (cm)</th><th scope="col">Width (cm)</th></tr></thead><tbody>'+chart.rows.map(row=>'<tr><th scope="row">'+esc(row[0])+'</th><td>'+row[1]+'</td><td>'+row[2]+(chart===sizeCharts.hoodie&&row[0]==='2XL'?' *':'')+'</td></tr>').join('')+'</tbody></table><a class="dfm3-foot" href="'+chart.image+'" target="_blank" rel="noopener">Original SP Print measurement diagram ↗</a></div>'}
