@@ -54,6 +54,59 @@ window.DFM_CATALOG=[
     }
   },
   {
+    "key": "vintage-v-twin",
+    "title": "Vintage V-Twin",
+    "art": "/assets/print-v1/vintage-v-twin.webp",
+    "print": "/assets/print-v1/vintage-v-twin.webp",
+    "info": "VINTAGE V-TWIN",
+    "story": "Vintage V-twin motorcycle with a polished metal tank, brown leather saddles and black girder forks, illustrated from our own exhibition footage. Manufacturer, model and year remain unconfirmed.",
+    "fullPrint": true,
+    "id": "DFM-VINTAGE-VTWIN",
+    "slug": "vintage-v-twin",
+    "brand": null,
+    "model": "Vintage V-Twin",
+    "year": null,
+    "videoUrl": null,
+    "publishedAt": null,
+    "garments": [
+      "tshirt",
+      "hoodie"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "gray",
+      "khaki",
+      "burgundy"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "sizesConfirmed": false,
+    "prices": {
+      "tshirt": null,
+      "hoodie": null
+    },
+    "partner": {
+      "productId": null,
+      "url": null,
+      "verified": false,
+      "variants": null,
+      "referral": null
+    },
+    "status": "enquiry",
+    "colorAvailability": {
+      "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+      "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+    }
+  },
+  {
     "key": "police",
     "title": "Harley-Davidson Police Custom",
     "art": "/assets/print-v1/police.webp",
