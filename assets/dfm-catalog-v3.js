@@ -1,6 +1,59 @@
 /* Newest first; dates, prices and partner IDs stay null until confirmed. */
 window.DFM_CATALOG=[
   {
+    "key": "shotgun",
+    "title": "Royal Enfield Shotgun 650 – 2026",
+    "art": "/assets/print-v1/royal-enfield-shotgun-650-2026.webp",
+    "print": "/assets/print-v1/royal-enfield-shotgun-650-2026.webp",
+    "info": "ROYAL ENFIELD SHOTGUN 650 – 2026",
+    "story": "Polished aluminium and brass custom by Wannabe-Choppers / Enrico de Haas, Germany. Based on our own Bigtwin show footage; model and build year verified on the exhibition placard.",
+    "fullPrint": true,
+    "id": "DFM-SHOTGUN",
+    "slug": "royal-enfield-shotgun-650-2026",
+    "brand": "Royal Enfield",
+    "model": "Shotgun 650 Custom",
+    "year": 2026,
+    "videoUrl": null,
+    "publishedAt": null,
+    "garments": [
+      "tshirt",
+      "hoodie"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "gray",
+      "khaki",
+      "burgundy"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "sizesConfirmed": false,
+    "prices": {
+      "tshirt": null,
+      "hoodie": null
+    },
+    "partner": {
+      "productId": null,
+      "url": null,
+      "verified": false,
+      "variants": null,
+      "referral": null
+    },
+    "status": "enquiry",
+    "colorAvailability": {
+      "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+      "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+    }
+  },
+  {
     "key": "police",
     "title": "Harley-Davidson Police Custom",
     "art": "/assets/print-v1/police.webp",
