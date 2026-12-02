@@ -261,6 +261,11 @@ function installPrintCss(){const style=document.createElement('style');style.tex
  .dfm3-gallery .dfm3-share{order:7;font-size:11px;padding:0}
  .dfm3-gallery .dfm3-carousel-btn{width:28px;height:34px}
 }
+
+/* Keep selection text from participating in preview sizing. */
+.dfm3-stage-counter{display:none!important}
+.dfm3-photo-column{display:block!important;min-width:0}
+.dfm3-stage{flex-shrink:0}
 `;document.body.appendChild(style)}
 installPrintCss();
 function modelSource(m,g,c){
