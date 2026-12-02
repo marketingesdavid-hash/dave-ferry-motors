@@ -10,21 +10,20 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const urlFor=(p,st)=>'/shop/'+p.slug+'/'+(st?'?'+new URLSearchParams({model:models[st.m].key,garment:garments[st.g].key,color:colors[st.c].key,ps:st.ps.toFixed(5),nx:(st.px/frame.w).toFixed(7),ny:(st.py/frame.h).toFixed(7),size:st.size||'',qty:String(st.qty||1)}).toString():'');
 function metric(name,p){window.dispatchEvent(new CustomEvent('dfm:shop',{detail:{event:name,productId:p.id}}));}
 function checkoutUrl(p,st){if(st.g===2||!config.checkoutEnabled||!p.partner.verified||!p.partner.url)return null;try{const u=new URL(p.partner.url);if(u.protocol!=='https:'||!['spprint.be','www.spprint.be'].includes(u.hostname))return null;const v=p.partner.variants||{},r=p.partner.referral;const selected={garment:garments[st.g].key,color:colors[st.c].key,size:st.size,quantity:String(st.qty)};for(const [k,s] of Object.entries(selected)){const rule=v[k];if(rule?.parameter&&s)u.searchParams.set(rule.parameter,rule.values?.[s]??s)}if(r?.parameter&&r?.value)u.searchParams.set(r.parameter,r.value);return u.href}catch{return null}}
-const models=[{"key":"jack","legacy":"athletic","label":"Jack","legacyTop":"42%","legacyWidth":"32%","t":{"box":[12,12,584,625],"print":[50,43,34],"poly":[[124,376],[129,302],[163,252],[240,211],[249,209],[261,232],[300,240],[335,229],[343,208],[401,233],[440,264],[465,310],[471,369],[414,385],[399,438],[407,570],[364,595],[235,599],[197,573],[201,455],[181,384]]},"h":{"box":[12,20,584,614],"print":[50,53,31],"poly":[[111,407],[120,322],[154,269],[215,235],[211,208],[230,181],[253,182],[264,218],[300,246],[327,220],[346,181],[372,190],[388,216],[382,239],[442,266],[471,308],[487,401],[477,492],[440,548],[414,551],[396,535],[377,547],[359,585],[227,585],[210,546],[185,529],[165,546],[138,514],[115,451]]}},{"key":"sophie","legacy":"blonde","label":"Sophie","legacyTop":"45%","legacyWidth":"27%","t":{"box":[12,60,584,601],"print":[55,46,27],"poly":[[157,340],[166,302],[181,270],[216,254],[243,269],[277,268],[317,265],[353,242],[405,265],[432,285],[453,337],[403,360],[392,421],[398,524],[365,551],[344,569],[249,570],[209,551],[206,474],[214,397],[207,355]]},"h":{"box":[12,66,584,595],"print":[54,53,27],"poly":[[134,425],[153,349],[167,301],[197,277],[220,255],[246,261],[282,273],[313,265],[352,236],[400,258],[432,285],[449,341],[481,435],[464,494],[432,540],[402,552],[389,535],[370,534],[344,577],[245,577],[220,538],[196,532],[179,552],[152,524],[137,477]]}},{"key":"george","legacy":"older","label":"George","legacyTop":"42%","legacyWidth":"35%","t":{"box":[12,12,584,630],"print":[50,43,35],"poly":[[104,374],[126,302],[163,251],[238,205],[250,220],[273,238],[320,239],[345,224],[355,201],[413,225],[453,256],[481,303],[501,375],[434,398],[426,442],[429,552],[398,588],[367,608],[229,611],[183,577],[185,481],[169,397]]},"h":{"box":[12,12,584,630],"print":[50,52,33],"poly":[[96,419],[109,337],[135,289],[180,246],[206,229],[202,205],[223,173],[250,176],[264,211],[302,244],[332,221],[350,173],[372,185],[392,208],[386,232],[445,261],[480,309],[502,361],[511,435],[493,501],[459,560],[429,581],[410,555],[388,557],[370,589],[364,606],[234,606],[213,565],[188,552],[162,573],[135,547],[111,493]]}},{"key":"emma","legacy":"curvy","label":"Emma","legacyTop":"45%","legacyWidth":"33%","t":{"box":[12,66,584,593],"print":[50,45,32],"poly":[[138,348],[150,302],[178,265],[219,241],[252,244],[282,263],[320,265],[348,242],[385,239],[424,255],[450,290],[475,349],[417,374],[415,441],[423,530],[390,550],[359,569],[254,569],[213,555],[188,535],[204,440],[198,374]]},"h":{"box":[12,74,584,588],"print":[50,52,31],"poly":[[116,425],[134,347],[152,301],[179,265],[219,242],[241,226],[264,246],[297,258],[327,246],[352,225],[385,240],[427,263],[459,302],[480,352],[500,421],[484,490],[455,539],[425,553],[402,531],[383,543],[354,573],[244,573],[217,542],[193,524],[168,548],[143,523],[125,477]]}}];
-models[0].label='Jake'; models.splice(2); models.push({key:'child',label:'Boy'},{key:'girl',label:'Girl'});
+const models=[{key:'jack',label:'Jake'},{key:'sophie',label:'Sophie'}];
 const colors=[{key:'black',label:'Black',hex:'#171717'},{key:'white',label:'White',hex:'#fff'},{key:'gray',label:'Grey',hex:'#898989'},{key:'khaki',label:'Military Green',hex:'#626b46'},{key:'burgundy',label:'Burgundy',hex:'#722f37'}];
-const garments=[{key:'tshirt',label:'T-shirt'},{key:'hoodie',label:'Hoodie'},{key:'kids-tshirt',label:'Kids’ T-shirt'}];
-const childSizes=['4–6 years','7–8 years','9–10 years','11–12 years','13–14 years'];
-function sizesFor(p,st){return st.g===2?childSizes:p.sizes}
-function normalizeChoice(st){if(st.m>=2)st.g=2;else if(st.g===2)st.g=0;if(st.size&&!(st.g===2?childSizes.includes(st.size):!childSizes.includes(st.size)))st.size='';}
+const garments=[{key:'tshirt',label:'T-shirt'},{key:'hoodie',label:'Hoodie'},{key:'crewneck',label:'Sweatshirt'}];
+function sizesFor(p,st){return p.sizes}
+function normalizeChoice(st){st.m=bounded(Math.round(st.m)||0,0,1);st.g=bounded(Math.round(st.g)||0,0,2);if(st.size&&!products[st.d].sizes.includes(st.size))st.size='';}
 const stateMap=new WeakMap();
 const portraitCache=new Map(),baseCache=new Map();
 // Each garment photograph has an independently calibrated, bounded chest rectangle.
 const frame={w:596,h:653};
 // Conservative visual chest rectangles, calibrated against the preserved photos.
 // Coordinates reference the 596 × 653 portrait, not physical manufacturing dimensions.
-const safeChest={jack:{tshirt:[188,262,220,142],hoodie:[180,244,236,166]},sophie:{tshirt:[209,286,179,137],hoodie:[205,286,187,137]},george:{tshirt:[164,239,268,177],hoodie:[165,244,266,181]},emma:{tshirt:[191,239,214,150],hoodie:[185,247,226,164]}};
-function chestArea(m,g){return ['child','girl'].includes(m.key)?[202,248,190,150]:safeChest[m.key][g.key]}
+// One shared physical chest anchor for both adults and all three garments.
+const safeChest=[203,250,190,135];
+function chestArea(){return safeChest}
 const printBase={w:200/1.2,h:110},limits={min:.5,max:1.8};
 const bounded=(v,min,max)=>Math.max(min,Math.min(max,v));
 function maxScale(st){const [,,w,h]=chestArea(models[st.m],garments[st.g]);return Math.floor(Math.min(limits.max,w/printBase.w,h/printBase.h)*100)/100}
@@ -215,12 +214,56 @@ function installPrintCss(){const style=document.createElement('style');style.tex
 .dfm41-editor .dfm3-print-controls,.dfm41-editor .dfm3-options-column,.dfm41-editor .dfm41-editor-head,.dfm41-editor .dfm41-editor-actions{width:calc(100% - 12px)}
 .dfm3-gallery .dfm3-stage-counter{font-size:.68rem;text-align:center}
 }
+
+/* Two approved adults; one compact configurator on all viewports. */
+.dfm3-gallery{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px;align-items:start}
+.dfm3-photo-column{grid-column:1;grid-row:1}
+.dfm3-options-column{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dfm3-gallery>.dfm3-print-controls{grid-column:1;grid-row:2}
+.dfm3-options-column .dfm3-mini-models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
+.dfm3-options-column .dfm3-garments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+.dfm3-options-column .dfm3-colors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;gap:6px}
+.dfm3-options-column .dfm3-color{min-width:0;min-height:38px;justify-content:center;padding:5px}
+.dfm3-color-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.dfm3-design-strip,.dfm3-gallery .dfm3-design-strip,.dfm41-editor .dfm3-design-strip{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;max-width:100%;margin:0;padding:4px 1px 6px;scroll-snap-type:x proximity;touch-action:pan-x pan-y;cursor:grab;user-select:none;scrollbar-width:thin}
+.dfm3-design-strip:active{cursor:grabbing}
+.dfm3-design-strip button{flex:0 0 94px;min-width:0;scroll-snap-align:start;padding:4px}
+.dfm3-design-strip img{height:48px;width:100%;object-fit:contain;pointer-events:none}
+.dfm3-design-strip span{display:block;font-size:10px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dfm3-mini-models button,.dfm3-garments button{min-height:38px;font-size:13px;padding:5px}
+.dfm3-gallery>.dfm3-print-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;padding:7px;align-items:center}
+.dfm3-gallery>.dfm3-print-controls .dfm3-print-hint{display:block;grid-column:1/-1;grid-row:1;margin:0;text-align:center;font-size:12px}
+.dfm3-gallery>.dfm3-print-controls .dfm3-scale-row{grid-column:1;grid-row:2;gap:4px}
+.dfm3-gallery>.dfm3-print-controls input{grid-column:2;grid-row:2;min-height:28px}
+.dfm3-gallery>.dfm3-print-controls [data-print-reset]{grid-column:3;grid-row:2;width:auto}
+.dfm3-print-controls button{min-height:34px;min-width:30px;padding:4px 6px}
+.dfm3-share{font-size:12px;padding:3px 0;color:#d9d4c7}.dfm3-share summary{cursor:pointer}.dfm3-share button{font:inherit;margin-top:6px;padding:6px 10px;background:#263528;color:#f5e5c5;border:1px solid #75866a;border-radius:6px}
+.dfm3-photo-column .dfm3-stage{margin-inline:auto}.dfm3-stage-counter{text-align:center}
+@media(max-width:600px){
+ .dfm3-gallery{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+ .dfm3-gallery>.dfm3-photo-column{order:0;width:100%}
+ .dfm3-gallery>.dfm3-photo-column .dfm3-stage{width:min(56vw,240px);max-width:100%;margin-inline:auto}
+ .dfm3-gallery .dfm3-stage-counter{font-size:11px;line-height:1.2;margin:2px 0;padding:0}
+ .dfm3-gallery>.dfm3-options-column{display:contents}
+ .dfm3-gallery .dfm3-current-design{display:none}
+ .dfm3-gallery .dfm3-colors{order:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:5px;margin:0!important}
+ .dfm3-gallery .dfm3-color{min-height:34px;height:34px;width:100%;padding:3px}
+ .dfm3-gallery>.dfm3-print-controls{order:2;width:100%;margin:0;box-sizing:border-box;gap:4px;padding:4px 6px}
+ .dfm3-gallery .dfm3-print-controls .dfm3-print-hint{font-size:11px}
+ .dfm3-gallery .dfm3-print-controls button{min-height:32px;min-width:28px;font-size:12px}
+ .dfm3-gallery .dfm3-mini-models{order:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin:0!important;gap:5px}
+ .dfm3-gallery .dfm3-garments{order:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:0!important;gap:5px}
+ .dfm3-gallery .dfm3-mini-models button,.dfm3-gallery .dfm3-garments button{min-height:34px;font-size:12px;padding:3px}
+ .dfm3-gallery .dfm3-design-strip{order:5;width:100%;box-sizing:border-box}
+ .dfm3-gallery .dfm3-design-strip button{flex-basis:82px}.dfm3-gallery .dfm3-design-strip img{height:40px}
+ .dfm3-gallery .dfm3-quick-product{order:6;margin:0!important;min-height:34px;font-size:13px}
+ .dfm3-gallery .dfm3-share{order:7;font-size:11px;padding:0}
+ .dfm3-gallery .dfm3-carousel-btn{width:28px;height:34px}
+}
 `;document.body.appendChild(style)}
 installPrintCss();
 function modelSource(m,g,c){
- if(m.key==='child')return '/assets/dfm-child-model.svg';
- if(m.key==='girl')return '/assets/dfm-girl-model.svg';
- return '/assets/models-consistent-v1/'+m.key+'-'+g.key+'.webp';
+ return '/assets/models-final-v2/'+m.key+'-'+g.key+'.webp';
 }
 // Images are stored as compact base64 WebP/PNG wrapped in local SVG text files.
 // Some browsers block nested raster rendering inside SVG <img>; unwrap on load.
@@ -240,27 +283,15 @@ function stageHtml(p,st){
  return `<div class="dfm3-stage" role="group" aria-label="Swipe to view different motorcycle designs"><div class="dfm3-portrait"><img class="dfm3-base" src="${src}" alt="${m.label} wearing a ${c.label.toLowerCase()} ${g.label.toLowerCase()}" draggable="false"><div class="dfm3-print${p.fullPrint?' dfm3-full-print':p.key==='nsu'?' dfm3-nsu-print':''}" style="${printStyle(st)};--ink-on-shirt:${ink}"><img src="${p.print}" alt="" draggable="false">${p.fullPrint?'':`<span class="dfm3-print-name">${p.info}</span><span class="dfm3-print-domain">daveferrymotors.com</span>`}</div><div class="dfm3-print-touch" style="${safeStyle(st)}" tabindex="0" role="group" aria-label="Move artwork with arrow keys or drag; pinch or use size slider"></div><div class="dfm3-edit-outline" aria-hidden="true"><span class="dfm3-resize-handle"></span></div></div><button class="dfm3-carousel-btn prev" type="button" aria-label="Previous design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="dfm3-carousel-btn next" type="button" aria-label="Next design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="dfm3-stage-counter" aria-live="polite">${m.label} · ${c.label} ${g.label}${['khaki','burgundy'].includes(c.key)?' · preview':''}</div>`;
 }
 function galleryHtml(p,st){
- return '<div class="dfm3-photo-column">'+stageHtml(p,st)+'</div>'+ `<div class="dfm3-options-column"><p class="dfm3-options-title dfm3-current-design">${esc(p.title)}</p><div class="dfm3-design-label">Choose motorcycle design</div>${productPage?'':`<select class="dfm3-mobile-design" aria-label="Choose motorcycle design">${products.map((v,i)=>`<option value="${i}" ${v.key===p.key?'selected':''}>${esc(v.title)}</option>`).join('')}</select>`}<div class="dfm3-design-strip" aria-label="Choose motorcycle design">${products.map((v,i)=>`<button type="button" data-design="${i}" aria-pressed="${v.key===p.key}" aria-label="${v.title}" title="${v.title}"><img src="${v.art}" alt="" draggable="false"><span>${v.title}</span></button>`).join('')}</div><p class="dfm3-options-title">Garment</p><div class="dfm3-garments" aria-label="Choose clothing type">${garments.map((g,i)=>`<button type="button" data-garment="${i}" aria-pressed="${i===st.g}">${g.key==='tshirt'?(models[st.m].key==='sophie'?'Women’s T-shirt':'Men’s T-shirt'):g.label}</button>`).join('')}</div><p class="dfm3-options-title">Model</p><div class="dfm3-mini-models" aria-label="Choose model">${models.map((m,i)=>`<button type="button" data-model="${i}" aria-pressed="${i===st.m}">${m.key==='jack'?'Man':m.key==='sophie'?'Woman':m.key==='child'?'Boy':'Girl'}</button>`).join('')}</div><p class="dfm3-options-title">Colour</p><div class="dfm3-colors" aria-label="Choose clothing colour">${colors.map((c,i)=>`<button type="button" class="dfm3-color" aria-label="${c.label}" title="${c.label}" data-color="${i}" aria-pressed="${i===st.c}"><span class="dfm3-swatch" style="background:${c.hex}"></span><span class="dfm3-color-label">${c.label}</span></button>`).join('')}</div>${!productPage?'<a class="dfm3-cta dfm3-quick-product" href="'+urlFor(p,st)+'">View Product →</a>':''}</div><div class="dfm3-print-controls"><h3>Artwork Size &amp; Position</h3><label for="dfm4-scale">Artwork size</label><input id="dfm4-scale" aria-label="Artwork size" type="range" min="50" max="${Math.round(maxScale(st)*100)}" step="1" value="${Math.round(st.ps*100)}"><div class="dfm3-scale-row"><button type="button" data-scale="-1" aria-label="Decrease artwork size">−</button><output for="dfm4-scale">${Math.round(st.ps*100)}%</output><button type="button" data-scale="1" aria-label="Increase artwork size">+</button></div><div class="dfm3-direction-pad" role="group" aria-label="Move artwork"><button type="button" data-move="up" aria-label="Move print up">↑</button><button type="button" data-move="left" aria-label="Move print left">←</button><button type="button" data-move="right" aria-label="Move print right">→</button><button type="button" data-move="down" aria-label="Move print down">↓</button></div><button type="button" data-print-reset>Reset</button><button type="button" class="dfm3-editor-open" data-editor-open>Edit Design ⤢</button><p class="dfm3-print-hint">Drag the motorcycle on the chest · Pinch to resize</p><p class="dfm3-print-hint">Visual chest limits depend on the selected model. Final print dimensions are confirmed by SP Print.</p>${productPage?'<button type="button" data-share-config>Copy configuration link</button><p class="dfm3-print-hint" data-share-status role="status"></p>':''}</div>`;
-}
-function clamp01(v){return Math.max(0,Math.min(1,v));}
-// Every corrected light and George hoodie photo is stored as a reviewed static asset.
-// No runtime colour or beard patching is necessary.
-const childPhotoCache=new Map();
-function childPortrait(c){
- if(childPhotoCache.has(c.key))return childPhotoCache.get(c.key);
- const request=fetch('/assets/dfm-child-model.svg').then(r=>{if(!r.ok)throw Error('Child photo unavailable');return r.text()}).then(async svg=>{
-  const src=svg.match(/href="(data:image\/webp;base64,[^"]+)"/)?.[1];if(!src)throw Error('Missing child portrait');
-  if(c.key==='black')return src;
-  const im=new Image();im.src=src;await im.decode();
-  const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const cx=cv.getContext('2d');cx.drawImage(im,0,0);
-  const mask=document.createElement('canvas');mask.width=cv.width;mask.height=cv.height;const mc=mask.getContext('2d');mc.scale(cv.width/400,cv.height/438);mc.fillStyle='white';mc.beginPath();
-  const poly=[[168,130],[155,138],[127,149],[112,165],[86,229],[110,244],[133,249],[133,304],[119,391],[142,399],[251,400],[276,393],[261,301],[262,248],[284,240],[311,228],[285,166],[271,152],[239,139],[229,130],[223,144],[202,152],[182,147]];
-  poly.forEach(([x,y],i)=>i?mc.lineTo(x,y):mc.moveTo(x,y));mc.closePath();mc.fill();mc.lineJoin='round';mc.lineWidth=12;mc.stroke();
-  const data=cx.getImageData(0,0,cv.width,cv.height), a=data.data, m=mc.getImageData(0,0,cv.width,cv.height).data;
-  const rgb=c.hex.length===4?[255,255,255]:[1,3,5].map(i=>parseInt(c.hex.slice(i,i+2),16));
-  for(let i=0;i<a.length;i+=4){if(!m[i+3])continue;const hi=Math.max(a[i],a[i+1],a[i+2]),lo=Math.min(a[i],a[i+1],a[i+2]),lum=(a[i]+a[i+1]+a[i+2])/3;const darkness=Math.max(0,Math.min(1,(165-hi)/75));const neutral=Math.max(0,Math.min(1,(48-(hi-lo))/25));const weight=darkness*neutral*m[i+3]/255;for(let j=0;j<3;j++){const target=Math.max(0,Math.min(255,rgb[j]+(lum-30)*1.6));a[i+j]=Math.round(a[i+j]*(1-weight)+target*weight)}}
-  cx.putImageData(data,0,0);return cv.toDataURL('image/webp',.9);
- });childPhotoCache.set(c.key,request);return request;
+ return '<div class="dfm3-photo-column">'+stageHtml(p,st)+'</div>'+`<div class="dfm3-options-column">
+ <p class="dfm3-options-title dfm3-current-design">${esc(p.title)}</p>
+ <div class="dfm3-mini-models" aria-label="Choose model">${models.map((m,i)=>`<button type="button" data-model="${i}" aria-pressed="${i===st.m}">${i===0?'Man':'Woman'}</button>`).join('')}</div>
+ <div class="dfm3-garments" aria-label="Choose clothing type">${garments.map((g,i)=>`<button type="button" data-garment="${i}" aria-pressed="${i===st.g}">${g.key==='tshirt'?(st.m===1?'Women’s T-shirt':'Men’s T-shirt'):g.label}</button>`).join('')}</div>
+ <div class="dfm3-colors" aria-label="Choose clothing colour">${colors.map((c,i)=>`<button type="button" class="dfm3-color" aria-label="${c.label}" title="${c.label}" data-color="${i}" aria-pressed="${i===st.c}"><span class="dfm3-swatch" style="background:${c.hex}"></span><span class="dfm3-color-label">${c.label}</span></button>`).join('')}</div>
+ <div class="dfm3-design-strip" role="group" tabindex="0" aria-label="Choose motorcycle design — swipe left or right">${products.map((v,i)=>`<button type="button" data-design="${i}" aria-pressed="${v.key===p.key}" aria-label="${v.title}" title="${v.title}"><img src="${v.art}" alt="" draggable="false" loading="lazy"><span>${v.title}</span></button>`).join('')}</div>
+ ${!productPage?'<a class="dfm3-cta dfm3-quick-product" href="'+urlFor(p,st)+'">View product</a>':''}
+ <details class="dfm3-share"><summary>Save or share this design</summary><button type="button" data-share-config>Copy configuration link</button><p class="dfm3-print-hint" data-share-status role="status"></p></details>
+ </div><div class="dfm3-print-controls"><p class="dfm3-print-hint">Drag the design · Pinch or slide to resize</p><div class="dfm3-scale-row"><button type="button" data-scale="-1" aria-label="Decrease artwork size">−</button><output for="dfm4-scale">${Math.round(st.ps*100)}%</output><button type="button" data-scale="1" aria-label="Increase artwork size">+</button></div><input id="dfm4-scale" aria-label="Artwork size" type="range" min="50" max="${Math.round(maxScale(st)*100)}" step="1" value="${Math.round(st.ps*100)}"><button type="button" data-print-reset>Reset</button></div>`;
 }
 // Each adult garment uses ONE portrait for all colours. Only cloth pixels change.
 const consistentPortraitCache=new Map();
@@ -272,24 +303,29 @@ function resolvePortrait(src){
 }
 async function decodedPhoto(src){const im=new Image();im.src=await resolvePortrait(src);await im.decode();return im}
 const garmentOutlines={
- 'jack-tshirt':[[110,198],[491,198],[491,594],[110,594]],
- 'jack-hoodie':[[75,180],[524,180],[524,594],[75,594]],
- 'sophie-tshirt':[[141,239],[474,239],[474,581],[141,581]],
- 'sophie-hoodie':[[135,239],[489,239],[489,578],[135,578]]
+ 'jack-tshirt':[[250,194],[210,217],[170,237],[146,270],[109,362],[148,377],[186,386],[193,465],[184,577],[218,608],[381,608],[414,580],[402,469],[413,386],[456,379],[488,362],[466,289],[444,248],[389,220],[347,193],[342,220],[318,232],[287,229]],
+ 'sophie-tshirt':[[165,289],[166,252],[182,228],[209,217],[241,211],[260,204],[267,216],[285,227],[307,230],[331,221],[342,204],[370,211],[405,220],[425,239],[432,275],[432,299],[397,316],[385,317],[380,361],[368,400],[379,446],[392,479],[367,507],[349,521],[247,522],[209,508],[196,480],[210,438],[225,400],[219,362],[207,317]],
+ 'jack-hoodie':[[78,177],[519,177],[519,534],[446,539],[425,563],[421,594],[178,594],[175,562],[148,541],[79,530]],
+ 'jack-crewneck':[[250,192],[206,217],[153,245],[108,340],[83,460],[109,531],[148,541],[176,570],[178,594],[421,594],[425,563],[446,539],[493,529],[519,459],[482,320],[443,247],[391,217],[348,192],[338,219],[314,229],[286,229]],
+ 'sophie-hoodie':[[192,184],[406,184],[431,236],[453,326],[455,433],[430,485],[407,489],[392,520],[206,520],[188,490],[166,482],[141,437],[146,343],[164,257]],
+ 'sophie-crewneck':[[252,198],[222,210],[195,221],[169,246],[147,338],[138,428],[154,477],[177,493],[195,492],[205,507],[389,507],[403,490],[424,493],[449,478],[459,428],[453,338],[431,248],[403,222],[376,211],[348,198],[337,221],[312,231],[286,230]]
 };
 function recolorPortrait(m,g,c){
- if(m.key==='child')return childPortrait(c);
  const src=modelSource(m,g,c);
- if(m.key==='girl'){const key='girl-'+c.key;if(consistentPortraitCache.has(key))return consistentPortraitCache.get(key);const request=fetch(src).then(r=>{if(!r.ok)throw Error('Girl portrait unavailable');return r.text()}).then(svg=>{if(c.key!=='black'){const rgb=c.hex.length===4?[255,255,255]:[1,3,5].map(i=>parseInt(c.hex.slice(i,i+2),16));const shade=f=>'#'+rgb.map(v=>Math.round(v*f).toString(16).padStart(2,'0')).join('');svg=svg.replaceAll('#292929',shade(.98)).replaceAll('#080808',shade(.72)).replaceAll('#424242',shade(.83)).replaceAll('#454545',shade(.7))}return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});consistentPortraitCache.set(key,request);return request;}
  const key=m.key+'-'+g.key+'-'+c.key;
  if(consistentPortraitCache.has(key))return consistentPortraitCache.get(key);
  const request=decodedPhoto(src).then(im=>{
-  const cv=document.createElement('canvas');cv.width=596;cv.height=653;const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,596,653);
+  const cv=document.createElement('canvas');cv.width=1192;cv.height=1306;const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,1192,1306);
   if(c.key!=='black'){
-   const mask=document.createElement('canvas');mask.width=596;mask.height=653;const mc=mask.getContext('2d');const poly=garmentOutlines[m.key+'-'+g.key];mc.beginPath();poly.forEach(([x,y],i)=>i?mc.lineTo(x,y):mc.moveTo(x,y));mc.closePath();mc.fillStyle='#fff';mc.fill();
-   const data=ctx.getImageData(0,0,596,653),a=data.data,alpha=mc.getImageData(0,0,596,653).data;
+   const mask=document.createElement('canvas');mask.width=1192;mask.height=1306;const mc=mask.getContext('2d');mc.scale(2,2);const poly=garmentOutlines[m.key+'-'+g.key];mc.beginPath();poly.forEach(([x,y],i)=>i?mc.lineTo(x,y):mc.moveTo(x,y));mc.closePath();mc.fillStyle='#fff';mc.fill();mc.strokeStyle='#fff';mc.lineWidth=24;mc.lineJoin='round';mc.stroke();if(m.key==='jack'&&g.key!=='tshirt'){mc.globalCompositeOperation='destination-out';for(const side of [0,1]){mc.beginPath();[[105,510],[152,498],[179,557],[155,589],[124,566]].forEach(([x,y],i)=>{x=side?596-x:x;i?mc.lineTo(x,y):mc.moveTo(x,y)});mc.closePath();mc.fill()}mc.globalCompositeOperation='source-over'}
+   const data=ctx.getImageData(0,0,1192,1306),a=data.data,alpha=mc.getImageData(0,0,1192,1306).data;
    const rgb=c.hex.length===4?[255,255,255]:[1,3,5].map(i=>parseInt(c.hex.slice(i,i+2),16));
-   for(let i=0;i<a.length;i+=4){if(!alpha[i+3])continue;const hi=Math.max(a[i],a[i+1],a[i+2]),lo=Math.min(a[i],a[i+1],a[i+2]),lum=(a[i]+a[i+1]+a[i+2])/3;const weight=Math.max(0,Math.min(1,(150-hi)/40))*Math.max(0,Math.min(1,(40-hi+lo)/18))*alpha[i+3]/255;for(let j=0;j<3;j++){const target=Math.max(0,Math.min(255,rgb[j]*.93+(lum-24)*2));a[i+j]=Math.round(a[i+j]*(1-weight)+target*weight)}}ctx.putImageData(data,0,0);
+   const w=cv.width,h=cv.height,weights=new Float32Array(w*h),connected=new Uint8Array(w*h),queue=new Int32Array(w*h);
+   for(let q=0;q<weights.length;q++){const i=q*4;if(!alpha[i+3])continue;const hi=Math.max(a[i],a[i+1],a[i+2]),lo=Math.min(a[i],a[i+1],a[i+2]);weights[q]=Math.max(0,Math.min(1,(150-hi)/40))*Math.max(0,Math.min(1,(40-hi+lo)/18))*alpha[i+3]/255;}
+   let head=0,tail=0;const seed=600*w+596;queue[tail++]=seed;connected[seed]=1;
+   while(head<tail){const q=queue[head++],x=q%w;for(const n of [x>0?q-1:-1,x<w-1?q+1:-1,q>=w?q-w:-1,q<w*(h-1)?q+w:-1])if(n>=0&&!connected[n]&&weights[n]>.08){connected[n]=1;queue[tail++]=n}}
+   for(let q=0;q<weights.length;q++){if(!connected[q])continue;const i=q*4,weight=weights[q],lum=(a[i]+a[i+1]+a[i+2])/3;for(let j=0;j<3;j++){const target=Math.max(0,Math.min(255,rgb[j]*.93+(lum-24)*2));a[i+j]=Math.round(a[i+j]*(1-weight)+target*weight)}}
+   ctx.putImageData(data,0,0);
   }
   return cv.toDataURL('image/webp',.94);
  }).catch(e=>{consistentPortraitCache.delete(key);throw e});consistentPortraitCache.set(key,request);return request;
@@ -297,7 +333,11 @@ function recolorPortrait(m,g,c){
 function artwork(p){return '<button type="button" class="dfm3-zoom-trigger" data-zoom aria-label="Enlarge artwork"><img class="dfm3-art" src="'+esc(p.art)+'" alt="'+esc(p.title)+' artwork"><span>Enlarge artwork ⤢</span></button>'}
 const sizeCharts={"women":{"title":"SOL’S 11502 – Imperial Women’s T-shirt","image":"https://spprint.be/image/catalog/meret1.png","rows":[["S",61,41],["M",63,44],["L",65,47],["XL",67,50],["2XL",69,53]]},"men":{"title":"SOL’S 11500 – Imperial Men’s T-shirt","image":"https://spprint.be/image/catalog/meret2.png","rows":[["XS",62,49],["S",70,50],["M",72,53],["L",74,56],["XL",76,59],["2XL",78,62],["3XL",80,64],["4XL",84,68]]},"hoodie":{"title":"SOL’S 13251 – SLAM Unisex Hooded Sweatshirt","image":"https://spprint.be/image/catalog/meret4.png","rows":[["XS",65,48],["S",67,51],["M",69,54],["L",71,57],["XL",73,60],["2XL",75,53]]}};
 function chartTable(chart){return '<div class="dfm3-size-table-wrap"><table class="dfm3-size-table"><caption>'+esc(chart.title)+'</caption><thead><tr><th scope="col">Size</th><th scope="col">Length (cm)</th><th scope="col">Width (cm)</th></tr></thead><tbody>'+chart.rows.map(row=>'<tr><th scope="row">'+esc(row[0])+'</th><td>'+row[1]+'</td><td>'+row[2]+(chart===sizeCharts.hoodie&&row[0]==='2XL'?' *':'')+'</td></tr>').join('')+'</tbody></table><a class="dfm3-foot" href="'+chart.image+'" target="_blank" rel="noopener">Original SP Print measurement diagram ↗</a></div>'}
-function sizeGuideHtml(st){if(st.g===2)return '<p class="dfm3-foot">Kids’ T-shirt: age bands are indicative only. The printer must confirm actual measurements, fit, price and stock before ordering.</p>';const hood=garments[st.g].key==='hoodie';return '<details class="dfm3-size-guide" open><summary>Size chart – '+(hood?'Hoodie':'T-shirt')+' (cm)</summary><p class="dfm3-foot">Measurements refer to the garment laid flat, not body circumference. Compare with a garment you own.</p>'+(hood?chartTable(sizeCharts.hoodie)+'<p class="dfm3-foot">* SP Print lists 53 cm for 2XL, less than XL. Please confirm this measurement with the printer before ordering.</p>':chartTable(sizeCharts.men)+chartTable(sizeCharts.women))+'<p class="dfm3-foot">Published garment tolerance: ±2.5/3 cm; shrinkage tolerance: 5%. Reference charts only: the exact garment model, fit, sizes and stock must be confirmed. <a href="'+config.sizeGuide+'" target="_blank" rel="noopener">SP Print official size guide ↗</a></p></details>'}
+function sizeGuideHtml(st){
+ if(garments[st.g].key==='crewneck')return '<details class="dfm3-size-guide"><summary>Size chart – Sweatshirt</summary><p class="dfm3-foot">Crewneck sweatshirt: measurements, fit, price and availability must be confirmed by the printing partner before ordering.</p></details>';
+ const hood=garments[st.g].key==='hoodie',chart=hood?sizeCharts.hoodie:st.m===1?sizeCharts.women:sizeCharts.men;
+ return '<details class="dfm3-size-guide"><summary>Size chart – '+(hood?'Hoodie':'T-shirt')+' (cm)</summary><p class="dfm3-foot">Measurements refer to the garment laid flat. Compare with a garment you own.</p>'+chartTable(chart)+(hood?'<p class="dfm3-foot">SP Print lists 53 cm for 2XL; please confirm this measurement with the printer.</p>':'')+'<p class="dfm3-foot">Reference measurements only; fit and stock must be confirmed. <a href="'+config.sizeGuide+'" target="_blank" rel="noopener">SP Print size guide</a></p></details>';
+}
 function detailHtml(p,st){
  const heading='<p class="dfm3-label">Original motorcycle apparel</p><h3>'+esc(p.title)+'</h3><p class="dfm3-muted">'+esc(p.story)+'</p>';
  if(!productPage)return artwork(p)+heading+'<a class="dfm3-cta dfm3-product-link" href="'+urlFor(p,st)+'">View product · sizes &amp; ordering</a>';
@@ -348,6 +388,8 @@ function mount(gallery,detail,p){
   d.dfmFitPhoto=fitPhoto;document.body.style.overflow='hidden';d.showModal();fitPhoto();applyPrint();
  }
  function bindPrint(){
+  const strip=gallery.querySelector('.dfm3-design-strip');if(strip){let drag=null;strip.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,scroll:strip.scrollLeft,moved:false}};strip.onpointermove=e=>{if(!drag)return;if(Math.abs(e.clientX-drag.x)>5){drag.moved=true;strip.scrollLeft=drag.scroll-(e.clientX-drag.x);e.preventDefault()}};const stop=()=>{if(drag?.moved)stripClickBlockedUntil=Date.now()+250;drag=null};strip.onpointerup=stop;strip.onpointerleave=stop;strip.onpointercancel=stop;strip.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){strip.scrollBy({left:e.key==='ArrowRight'?150:-150,behavior:'smooth'});e.preventDefault()}};}
+
   const area=gallery.querySelector('.dfm3-print-touch'),portrait=gallery.querySelector('.dfm3-portrait'),slider=gallery.querySelector('.dfm3-print-controls input');
   if(!area||!portrait||!slider)return;
   slider.oninput=()=>{st.ps=Number(slider.value)/100;applyPrint()};
@@ -368,7 +410,7 @@ function mount(gallery,detail,p){
   if(handle){let h=null;handle.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();e.stopPropagation();const q=local(e);h={id:e.pointerId,x:q.x,y:q.y,ps:st.ps};handle.setPointerCapture(e.pointerId);portrait.classList.add('dfm3-editing')};handle.onpointermove=e=>{if(!h||h.id!==e.pointerId)return;const q=local(e);st.ps=h.ps+((q.x-h.x)*printBase.w+(q.y-h.y)*printBase.h)*2/(printBase.w**2+printBase.h**2);applyPrint()};handle.onpointerup=handle.onpointercancel=handle.onlostpointercapture=()=>{h=null;portrait.classList.remove('dfm3-editing')}}
   applyPrint();
  }
- let redrawVersion=0,lastGood=null;
+ let redrawVersion=0,lastGood=null,stripClickBlockedUntil=0;
  function redraw(){
   fitPrint(st);const version=++redrawVersion,selected={...st},selectedProduct=p;
   const oldStrip=gallery.querySelector('.dfm3-design-strip'),left=oldStrip?oldStrip.scrollLeft:0;
@@ -392,11 +434,11 @@ function mount(gallery,detail,p){
    const note=gallery.querySelector('.dfm3-stage-counter');if(note)note.textContent='Selected preview unavailable — please retry.';
   });
  }
- function changeDesign(i){if(productPage)return;st.d=(i+products.length)%products.length;p=products[st.d];stateMap.get(gallery).p=p;renderDetail();redraw()}
- gallery.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.design!==undefined){changeDesign(+b.dataset.design);return}if(b.matches('.next')){changeDesign(st.d+1);return}if(b.matches('.prev')){changeDesign(st.d-1);return}if(b.dataset.model!==undefined){st.m=+b.dataset.model;if(st.m===2)st.g=2;else if(st.g===2)st.g=0;}else if(b.dataset.color!==undefined)st.c=+b.dataset.color;else if(b.dataset.garment!==undefined){st.g=+b.dataset.garment;if(st.g===2)st.m=2;else if(st.m===2)st.m=0;}else return;normalizeChoice(st);renderDetail();redraw()});
+ function changeDesign(i){st.d=(i+products.length)%products.length;p=products[st.d];stateMap.get(gallery).p=p;renderDetail();redraw()}
+ gallery.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.design!==undefined){if(Date.now()<stripClickBlockedUntil)return;changeDesign(+b.dataset.design);return}if(b.matches('.next')){changeDesign(st.d+1);return}if(b.matches('.prev')){changeDesign(st.d-1);return}if(b.dataset.model!==undefined){st.m=+b.dataset.model;}else if(b.dataset.color!==undefined)st.c=+b.dataset.color;else if(b.dataset.garment!==undefined){st.g=+b.dataset.garment;}else return;normalizeChoice(st);renderDetail();redraw()});
  gallery.addEventListener('change',e=>{if(e.target.matches('.dfm3-mobile-design'))changeDesign(Number(e.target.value))});
  let touch=null;gallery.addEventListener('touchstart',e=>{touch=null;if(!gallery.querySelector('.dfm41-editor')&&e.target.closest('.dfm3-stage')&&!e.target.closest('.dfm3-print-touch,.dfm3-resize-handle,button')&&e.touches.length===1)touch=[e.changedTouches[0].screenX,e.changedTouches[0].screenY]},{passive:true});
- gallery.addEventListener('touchend',e=>{if(!touch)return;if(e.target.closest('.dfm3-print-touch,.dfm3-resize-handle')){touch=null;return}const dx=e.changedTouches[0].screenX-touch[0],dy=e.changedTouches[0].screenY-touch[1];touch=null;if(!productPage&&Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.3)changeDesign(st.d+(dx<0?1:-1))},{passive:true});gallery.addEventListener('touchcancel',()=>{touch=null},{passive:true});
+ gallery.addEventListener('touchend',e=>{if(!touch)return;if(e.target.closest('.dfm3-print-touch,.dfm3-resize-handle')){touch=null;return}const dx=e.changedTouches[0].screenX-touch[0],dy=e.changedTouches[0].screenY-touch[1];touch=null;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.3)changeDesign(st.d+(dx<0?1:-1))},{passive:true});gallery.addEventListener('touchcancel',()=>{touch=null},{passive:true});
  renderDetail();redraw();
 }
 function card(p){const price=Object.values(p.prices).filter(v=>v!=null)[0];return '<article class="dfm3-card"><a class="dfm3-card-art" href="'+urlFor(p)+'"><img src="'+esc(p.art)+'" alt="'+esc(p.title)+'" loading="lazy"></a><h3>'+esc(p.title)+'</h3>'+(price?'<p>From '+esc(price)+'</p>':'')+'<a class="dfm3-cta" href="'+urlFor(p)+'">View Product</a></article>'}
