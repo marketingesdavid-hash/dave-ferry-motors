@@ -226,6 +226,7 @@ function installPrintCss(){const style=document.createElement('style');style.tex
 .dfm3-options-column .dfm3-color{min-width:0;min-height:38px;justify-content:center;padding:5px}
 .dfm3-color-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .dfm3-design-strip,.dfm3-gallery .dfm3-design-strip,.dfm41-editor .dfm3-design-strip{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;max-width:100%;margin:0;padding:4px 1px 6px;scroll-snap-type:x proximity;touch-action:pan-x pan-y;cursor:grab;user-select:none;scrollbar-width:thin}
+#dfm3-feature-gallery .dfm3-design-strip{display:flex}
 .dfm3-design-strip:active{cursor:grabbing}
 .dfm3-design-strip button{flex:0 0 94px;min-width:0;scroll-snap-align:start;padding:4px}
 .dfm3-design-strip img{height:48px;width:100%;object-fit:contain;pointer-events:none}
@@ -238,7 +239,7 @@ function installPrintCss(){const style=document.createElement('style');style.tex
 .dfm3-gallery>.dfm3-print-controls [data-print-reset]{grid-column:3;grid-row:2;width:auto}
 .dfm3-print-controls button{min-height:34px;min-width:30px;padding:4px 6px}
 .dfm3-share{font-size:12px;padding:3px 0;color:#d9d4c7}.dfm3-share summary{cursor:pointer}.dfm3-share button{font:inherit;margin-top:6px;padding:6px 10px;background:#263528;color:#f5e5c5;border:1px solid #75866a;border-radius:6px}
-.dfm3-photo-column .dfm3-stage{margin-inline:auto}.dfm3-stage-counter{text-align:center}
+.dfm3-photo-column .dfm3-stage{margin-inline:auto;max-width:398px}.dfm3-stage-counter{text-align:center}
 @media(max-width:600px){
  .dfm3-gallery{display:flex;flex-direction:column;gap:6px;align-items:stretch}
  .dfm3-gallery>.dfm3-photo-column{order:0;width:100%}
