@@ -1,6 +1,59 @@
 /* Newest first; dates, prices and partner IDs stay null until confirmed. */
 window.DFM_CATALOG=[
   {
+    "key": "indian-bobber-1957",
+    "title": "1957 Indian 500 Bobber “El Carnicero”",
+    "art": "/assets/print-v1/indian-500-bobber-el-carnicero-1957-small-text.webp",
+    "print": "/assets/print-v1/indian-500-bobber-el-carnicero-1957-small-text.webp",
+    "info": "1957 INDIAN 500 BOBBER “EL CARNICERO”",
+    "story": "Black 1957 Indian 500 Bobber known as “El Carnicero”, with a polished vertical-twin engine, tall chrome handlebars and hand-painted tank artwork, illustrated from our latest Dave Ferry Motors Short.",
+    "fullPrint": true,
+    "id": "DFM-INDIAN-500-1957",
+    "slug": "indian-500-bobber-el-carnicero-1957",
+    "brand": "Indian",
+    "model": "Indian 500 Bobber “El Carnicero”",
+    "year": 1957,
+    "videoUrl": "https://www.youtube.com/shorts/JgNrArN1M7I",
+    "publishedAt": null,
+    "garments": [
+      "tshirt",
+      "hoodie"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "gray",
+      "khaki",
+      "burgundy"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "sizesConfirmed": false,
+    "prices": {
+      "tshirt": null,
+      "hoodie": null
+    },
+    "partner": {
+      "productId": null,
+      "url": null,
+      "verified": false,
+      "variants": null,
+      "referral": null
+    },
+    "status": "enquiry",
+    "colorAvailability": {
+      "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+      "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+    }
+  },
+  {
     "key": "sportster-blue",
     "title": "Blue Harley-Davidson Sportster Custom",
     "art": "/assets/print-v1/harley-davidson-sportster-custom-blue-small-text.webp",
@@ -108,18 +161,18 @@ window.DFM_CATALOG=[
   },
   {
     "key": "vintage-v-twin",
-    "title": "Vintage V-Twin",
+    "title": "Vintage J.A.P. V-Twin",
     "art": "/assets/print-v1/vintage-v-twin-small-text.webp",
     "print": "/assets/print-v1/vintage-v-twin-small-text.webp",
-    "info": "VINTAGE V-TWIN",
-    "story": "Vintage V-twin motorcycle with a polished metal tank, brown leather saddles and black girder forks, illustrated from our own exhibition footage. Manufacturer, model and year remain unconfirmed.",
+    "info": "VINTAGE J.A.P. V-TWIN",
+    "story": "Vintage J.A.P. V-twin motorcycle with a polished metal tank, brown leather saddle and grips, black mudguards and narrow spoked wheels, identified from our latest Dave Ferry Motors Short. Exact year remains unconfirmed.",
     "fullPrint": true,
     "id": "DFM-VINTAGE-VTWIN",
     "slug": "vintage-v-twin",
-    "brand": null,
-    "model": "Vintage V-Twin",
+    "brand": "J.A.P.",
+    "model": "Vintage J.A.P. V-Twin",
     "year": null,
-    "videoUrl": null,
+    "videoUrl": "https://www.youtube.com/shorts/ml9V7dCe8y8",
     "publishedAt": null,
     "garments": [
       "tshirt",
@@ -637,12 +690,3 @@ window.DFM_CATALOG=[
     }
   }
 ];
-window.DFM_ORDER_CONFIG={
-  "enquiryEmail": "contact@spprint.be",
-  "enquiryEmailType": "public general contact; dedicated order channel pending",
-  "sizeGuide": "https://spprint.be/size-chart",
-  "shipping": "https://spprint.be/Shipping",
-  "terms": "https://spprint.be/privacy",
-  "partnerHome": "https://spprint.be/",
-  "checkoutEnabled": false
-};
