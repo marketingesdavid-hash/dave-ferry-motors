@@ -107,59 +107,6 @@ window.DFM_CATALOG=[
     }
   },
   {
-    "key": "sportster-blue",
-    "title": "Blue Harley-Davidson Sportster Custom",
-    "art": "/assets/print-v1/harley-davidson-sportster-custom-blue-small-text.webp",
-    "print": "/assets/print-v1/harley-davidson-sportster-custom-blue-small-text.webp",
-    "info": "HARLEY-DAVIDSON SPORTSTER CUSTOM",
-    "story": "Deep metallic blue and turquoise custom Sportster chopper with extensive chrome, tall handlebars and a polished V-twin, illustrated from our latest Dave Ferry Motors Short. Exact year is not confirmed.",
-    "fullPrint": true,
-    "id": "DFM-SPORTSTER-BLUE",
-    "slug": "harley-davidson-sportster-custom-blue",
-    "brand": "Harley-Davidson",
-    "model": "Sportster Custom",
-    "year": null,
-    "videoUrl": "https://www.youtube.com/shorts/ik3-HrEKbm4",
-    "publishedAt": null,
-    "garments": [
-      "tshirt",
-      "hoodie"
-    ],
-    "colors": [
-      "black",
-      "white",
-      "gray",
-      "khaki",
-      "burgundy"
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL",
-      "2XL",
-      "3XL"
-    ],
-    "sizesConfirmed": false,
-    "prices": {
-      "tshirt": null,
-      "hoodie": null
-    },
-    "partner": {
-      "productId": null,
-      "url": null,
-      "verified": false,
-      "variants": null,
-      "referral": null
-    },
-    "status": "enquiry",
-    "colorAvailability": {
-      "khaki": "preview; availability and exact shade subject to SP Print confirmation",
-      "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
-    }
-  },
-  {
     "key": "shotgun",
     "title": "Royal Enfield Shotgun 650 – 2026",
     "art": "/assets/print-v1/royal-enfield-shotgun-650-2026-small-text.webp",
