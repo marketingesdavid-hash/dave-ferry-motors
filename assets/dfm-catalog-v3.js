@@ -1,6 +1,59 @@
 /* Newest first; dates, prices and partner IDs stay null until confirmed. */
 window.DFM_CATALOG=[
   {
+    "key": "indian-101-scout-2025",
+    "title": "Indian 101 Scout – 2025",
+    "art": "/assets/print-v1/indian-101-scout-2025-small-text.webp",
+    "print": "/assets/print-v1/indian-101-scout-2025-small-text.webp",
+    "info": "INDIAN 101 SCOUT – 2025",
+    "story": "White 2025 Indian 101 Scout with a compact headlight fairing, gold inverted forks, black liquid-cooled V-twin and wide rear tyre, illustrated from our latest Dave Ferry Motors Short filmed at Houten Expo.",
+    "fullPrint": true,
+    "id": "DFM-INDIAN-101-SCOUT-2025",
+    "slug": "indian-101-scout-2025",
+    "brand": "Indian",
+    "model": "Indian 101 Scout",
+    "year": 2025,
+    "videoUrl": "https://www.youtube.com/shorts/uGQaG5TxBfc",
+    "publishedAt": null,
+    "garments": [
+      "tshirt",
+      "hoodie"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "gray",
+      "khaki",
+      "burgundy"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "sizesConfirmed": false,
+    "prices": {
+      "tshirt": null,
+      "hoodie": null
+    },
+    "partner": {
+      "productId": null,
+      "url": null,
+      "verified": false,
+      "variants": null,
+      "referral": null
+    },
+    "status": "enquiry",
+    "colorAvailability": {
+      "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+      "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+    }
+  },
+  {
     "key": "indian-bobber-1957",
     "title": "1957 Indian 500 Bobber “El Carnicero”",
     "art": "/assets/print-v1/indian-500-bobber-el-carnicero-1957-small-text.webp",
