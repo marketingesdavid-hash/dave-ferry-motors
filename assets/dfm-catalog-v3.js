@@ -37,8 +37,9 @@ window.DFM_CATALOG=[
     ],
     "sizesConfirmed": false,
     "prices": {
-      "tshirt": null,
-      "hoodie": null
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
     },
     "partner": {
       "productId": null,
@@ -90,8 +91,9 @@ window.DFM_CATALOG=[
     ],
     "sizesConfirmed": false,
     "prices": {
-      "tshirt": null,
-      "hoodie": null
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
     },
     "partner": {
       "productId": null,
@@ -143,8 +145,9 @@ window.DFM_CATALOG=[
     ],
     "sizesConfirmed": false,
     "prices": {
-      "tshirt": null,
-      "hoodie": null
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
     },
     "partner": {
       "productId": null,
@@ -196,8 +199,9 @@ window.DFM_CATALOG=[
     ],
     "sizesConfirmed": false,
     "prices": {
-      "tshirt": null,
-      "hoodie": null
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
     },
     "partner": {
       "productId": null,
@@ -249,8 +253,9 @@ window.DFM_CATALOG=[
     ],
     "sizesConfirmed": false,
     "prices": {
-      "tshirt": null,
-      "hoodie": null
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
     },
     "partner": {
       "productId": null,
@@ -302,8 +307,9 @@ window.DFM_CATALOG=[
     ],
     "sizesConfirmed": false,
     "prices": {
-      "tshirt": null,
-      "hoodie": null
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
     },
     "partner": {
       "productId": null,
@@ -355,8 +361,9 @@ window.DFM_CATALOG=[
     ],
     "sizesConfirmed": false,
     "prices": {
-      "tshirt": null,
-      "hoodie": null
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
     },
     "partner": {
       "productId": null,
@@ -408,8 +415,9 @@ window.DFM_CATALOG=[
     ],
     "sizesConfirmed": false,
     "prices": {
-      "tshirt": null,
-      "hoodie": null
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
     },
     "partner": {
       "productId": null,
@@ -461,8 +469,9 @@ window.DFM_CATALOG=[
     ],
     "sizesConfirmed": false,
     "prices": {
-      "tshirt": null,
-      "hoodie": null
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
     },
     "partner": {
       "productId": null,
@@ -514,8 +523,9 @@ window.DFM_CATALOG=[
     ],
     "sizesConfirmed": false,
     "prices": {
-      "tshirt": null,
-      "hoodie": null
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
     },
     "partner": {
       "productId": null,
@@ -567,8 +577,9 @@ window.DFM_CATALOG=[
     ],
     "sizesConfirmed": false,
     "prices": {
-      "tshirt": null,
-      "hoodie": null
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
     },
     "partner": {
       "productId": null,
@@ -620,8 +631,9 @@ window.DFM_CATALOG=[
     ],
     "sizesConfirmed": false,
     "prices": {
-      "tshirt": null,
-      "hoodie": null
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
     },
     "partner": {
       "productId": null,
@@ -673,8 +685,9 @@ window.DFM_CATALOG=[
     ],
     "sizesConfirmed": false,
     "prices": {
-      "tshirt": null,
-      "hoodie": null
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
     },
     "partner": {
       "productId": null,
@@ -726,8 +739,9 @@ window.DFM_CATALOG=[
     ],
     "sizesConfirmed": false,
     "prices": {
-      "tshirt": null,
-      "hoodie": null
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
     },
     "partner": {
       "productId": null,
