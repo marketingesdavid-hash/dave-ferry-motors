@@ -3,8 +3,8 @@ window.DFM_CATALOG=[
   {
     "key": "indian-scout-1923",
     "title": "Indian Scout – 1923",
-    "art": "/assets/print-v1/indian-scout-1923-small-text.webp",
-    "print": "/assets/print-v1/indian-scout-1923-small-text.webp",
+    "art": "/assets/print-v1/indian-scout-1923-small-text-v2.webp",
+    "print": "/assets/print-v1/indian-scout-1923-small-text-v2.webp",
     "info": "INDIAN SCOUT – 1923 · 600 cc V-TWIN · 3-SPEED",
     "story": "Turquoise-framed 1923 Indian Scout with an orange-brown wood-grain tank insert, black finned 600cc V-twin and period three-speed drivetrain, illustrated from our latest Dave Ferry Motors Short.",
     "fullPrint": true,
