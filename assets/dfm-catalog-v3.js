@@ -1,6 +1,59 @@
 /* Newest first; dates, prices and partner IDs stay null until confirmed. */
 window.DFM_CATALOG=[
   {
+    "key": "indian-scout-1923",
+    "title": "Indian Scout – 1923",
+    "art": "/assets/print-v1/indian-scout-1923-small-text.webp",
+    "print": "/assets/print-v1/indian-scout-1923-small-text.webp",
+    "info": "INDIAN SCOUT – 1923 · 600 cc V-TWIN · 3-SPEED",
+    "story": "Turquoise-framed 1923 Indian Scout with an orange-brown wood-grain tank insert, black finned 600cc V-twin and period three-speed drivetrain, illustrated from our latest Dave Ferry Motors Short.",
+    "fullPrint": true,
+    "id": "DFM-INDIAN-SCOUT-1923",
+    "slug": "indian-scout-1923",
+    "brand": "Indian",
+    "model": "Indian Scout",
+    "year": 1923,
+    "videoUrl": "https://www.youtube.com/shorts/Z1vrdJZwuV4",
+    "publishedAt": null,
+    "garments": [
+      "tshirt",
+      "hoodie"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "gray",
+      "khaki",
+      "burgundy"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "sizesConfirmed": false,
+    "prices": {
+      "tshirt": null,
+      "hoodie": null
+    },
+    "partner": {
+      "productId": null,
+      "url": null,
+      "verified": false,
+      "variants": null,
+      "referral": null
+    },
+    "status": "enquiry",
+    "colorAvailability": {
+      "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+      "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+    }
+  },
+  {
     "key": "indian-101-scout-2025",
     "title": "Indian 101 Scout – 2025",
     "art": "/assets/print-v1/indian-101-scout-2025-small-text.webp",
