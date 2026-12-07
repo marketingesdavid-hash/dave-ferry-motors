@@ -1,6 +1,60 @@
 /* Newest first; dates, prices and partner IDs stay null until confirmed. */
 window.DFM_CATALOG=[
   {
+    "key": "custom-bmw-boxer",
+    "title": "Custom BMW Boxer",
+    "art": "/assets/print-v1/custom-bmw-boxer-small-text-v1.webp",
+    "print": "/assets/print-v1/custom-bmw-boxer-small-text-v1.webp",
+    "info": "CUSTOM BMW BOXER",
+    "story": "Lime-green exposed-frame custom BMW with a black air-cooled boxer engine, purple-striped cylinder-head covers, white headers and red/yellow accents, illustrated from our latest Dave Ferry Motors Short. Exact model and year remain unconfirmed.",
+    "fullPrint": true,
+    "id": "DFM-CUSTOM-BMW-BOXER",
+    "slug": "custom-bmw-boxer",
+    "brand": "BMW",
+    "model": "Custom BMW Boxer",
+    "year": null,
+    "videoUrl": "https://www.youtube.com/shorts/5bLa7PsRt1Q",
+    "publishedAt": null,
+    "garments": [
+      "tshirt",
+      "hoodie"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "gray",
+      "khaki",
+      "burgundy"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "sizesConfirmed": false,
+    "prices": {
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
+    },
+    "partner": {
+      "productId": null,
+      "url": null,
+      "verified": false,
+      "variants": null,
+      "referral": null
+    },
+    "status": "enquiry",
+    "colorAvailability": {
+      "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+      "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+    }
+  },
+  {
     "key": "indian-scout-1923",
     "title": "Indian Scout – 1923",
     "art": "/assets/print-v1/indian-scout-1923-small-text-v2.webp",
