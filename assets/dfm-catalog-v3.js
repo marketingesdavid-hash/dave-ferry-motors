@@ -1,6 +1,60 @@
 /* Newest first; dates, prices and partner IDs stay null until confirmed. */
 window.DFM_CATALOG=[
   {
+    "key": "jincheng-z50-monkey-2006",
+    "title": "Jincheng Z50 Monkey – 2006",
+    "art": "/assets/print-v1/jincheng-z50-monkey-2006.webp",
+    "print": "/assets/print-v1/jincheng-z50-monkey-2006.webp",
+    "info": "JINCHENG Z50 MONKEY – 2006",
+    "story": "Lime-green 2006 Jincheng Z50 Monkey custom built by Ramon Koenekoop in the Netherlands. A 72cc Lifan engine, Gorilla tank, handmade swingarm and handlebars, wide 8-inch wheels and brushed aluminium bodywork. Illustrated from our own motorcycle footage; specifications follow the exhibition information card.",
+    "fullPrint": true,
+    "id": "DFM-JINCHENG-Z50-2006",
+    "slug": "jincheng-z50-monkey-2006",
+    "brand": "Jincheng",
+    "model": "Z50 Monkey",
+    "year": 2006,
+    "videoUrl": null,
+    "publishedAt": "2026-12-08T20:35:00Z",
+    "garments": [
+      "tshirt",
+      "hoodie"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "gray",
+      "khaki",
+      "burgundy"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "sizesConfirmed": false,
+    "prices": {
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
+    },
+    "partner": {
+      "productId": null,
+      "url": null,
+      "verified": false,
+      "variants": null,
+      "referral": null
+    },
+    "status": "enquiry",
+    "colorAvailability": {
+      "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+      "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+    }
+  },
+  {
     "key": "honda-cb750-four",
     "title": "Honda CB750 Four",
     "art": "/assets/print-v1/honda-cb750-four-small-text-v1.webp",
