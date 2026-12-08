@@ -3,7 +3,14 @@
 'use strict';
 // The first item is the newest approved design. Add each future design at the beginning.
 const products=window.DFM_CATALOG;
-const config=window.DFM_ORDER_CONFIG;
+const config=Object.assign({
+ checkoutEnabled:false,
+ sizeGuide:'https://spprint.be/size-chart',
+ partnerHome:'https://spprint.be/',
+ shipping:'https://spprint.be/index.php?information_id=8&route=information%2Finformation',
+ terms:'https://spprint.be/privacy',
+ enquiryEmail:'contact@spprint.be'
+},window.DFM_ORDER_CONFIG||{});
 const productPage=document.body.dataset.product||'';
 const params=new URLSearchParams(location.search);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
