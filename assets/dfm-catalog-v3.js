@@ -1,6 +1,60 @@
 /* Newest first; dates, prices and partner IDs stay null until confirmed. */
 window.DFM_CATALOG=[
   {
+    "key": "honda-cb750-four",
+    "title": "Honda CB750 Four",
+    "art": "/assets/print-v1/honda-cb750-four-small-text-v1.webp",
+    "print": "/assets/print-v1/honda-cb750-four-small-text-v1.webp",
+    "info": "HONDA CB750 FOUR",
+    "story": "Deep-blue Honda CB750 Four with gold tank pinstriping, an air-cooled inline-four engine, four polished chrome headers, spoked wheels and a front disc brake, illustrated from our latest Dave Ferry Motors TikTok video. Exact year remains unconfirmed.",
+    "fullPrint": true,
+    "id": "DFM-HONDA-CB750-FOUR",
+    "slug": "honda-cb750-four",
+    "brand": "Honda",
+    "model": "Honda CB750 Four",
+    "year": null,
+    "videoUrl": "https://www.tiktok.com/@dawe.ferry.motors/video/7716265441198476566",
+    "publishedAt": "2026-12-06T18:50:49Z",
+    "garments": [
+      "tshirt",
+      "hoodie"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "gray",
+      "khaki",
+      "burgundy"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "sizesConfirmed": false,
+    "prices": {
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
+    },
+    "partner": {
+      "productId": null,
+      "url": null,
+      "verified": false,
+      "variants": null,
+      "referral": null
+    },
+    "status": "enquiry",
+    "colorAvailability": {
+      "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+      "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+    }
+  },
+  {
     "key": "custom-bmw-boxer",
     "title": "Custom BMW Boxer",
     "art": "/assets/print-v1/custom-bmw-boxer-small-text-v1.webp",
