@@ -3,8 +3,8 @@ window.DFM_CATALOG=[
   {
     "key": "jincheng-z50-monkey-2006",
     "title": "Jincheng Z50 Monkey – 2006",
-    "art": "/assets/print-v1/jincheng-z50-monkey-2006.webp",
-    "print": "/assets/print-v1/jincheng-z50-monkey-2006.webp",
+    "art": "/assets/print-v1/jincheng-z50-monkey-2006-small-text-v1.webp",
+    "print": "/assets/print-v1/jincheng-z50-monkey-2006-small-text-v1.png",
     "info": "JINCHENG Z50 MONKEY – 2006",
     "story": "Lime-green 2006 Jincheng Z50 Monkey custom built by Ramon Koenekoop in the Netherlands. A 72cc Lifan engine, Gorilla tank, handmade swingarm and handlebars, wide 8-inch wheels and brushed aluminium bodywork. Illustrated from our own motorcycle footage; specifications follow the exhibition information card.",
     "fullPrint": true,
@@ -13,8 +13,8 @@ window.DFM_CATALOG=[
     "brand": "Jincheng",
     "model": "Z50 Monkey",
     "year": 2006,
-    "videoUrl": null,
-    "publishedAt": "2026-12-08T20:35:00Z",
+    "videoUrl": "https://www.tiktok.com/@dawe.ferry.motors/video/7717043350326529302",
+    "publishedAt": "2026-12-08T21:09:30Z",
     "garments": [
       "tshirt",
       "hoodie"
