@@ -1,6 +1,60 @@
 /* Newest first; dates, prices and partner IDs stay null until confirmed. */
 window.DFM_CATALOG=[
   {
+    "key": "zundapp-no-49",
+    "title": "Zündapp – No. 49",
+    "art": "/assets/print-v1/zundapp-no-49.webp",
+    "print": "/assets/print-v1/zundapp-no-49.png",
+    "info": "ZÜNDAPP – No. 49",
+    "story": "Green and silver Zündapp No. 49, illustrated from our own exhibition footage. Distinctive drilled frame, exposed horizontally opposed four-cylinder engine, spoked wheels, sprung saddle and white number plates. Exact model, build date and displacement remain unconfirmed.",
+    "fullPrint": true,
+    "id": "DFM-ZUNDAPP-49",
+    "slug": "zundapp-no-49",
+    "brand": "Zündapp",
+    "model": "No. 49 custom",
+    "year": null,
+    "videoUrl": null,
+    "publishedAt": "2026-12-09T12:00:00Z",
+    "garments": [
+      "tshirt",
+      "hoodie"
+    ],
+    "colors": [
+      "black",
+      "white",
+      "gray",
+      "khaki",
+      "burgundy"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "sizesConfirmed": false,
+    "prices": {
+      "tshirt": "€24.99",
+      "hoodie": "€39.90",
+      "crewneck": "€32.90"
+    },
+    "partner": {
+      "productId": null,
+      "url": null,
+      "verified": false,
+      "variants": null,
+      "referral": null
+    },
+    "status": "enquiry",
+    "colorAvailability": {
+      "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+      "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+    }
+  },
+  {
     "key": "jincheng-z50-monkey-2006",
     "title": "Jincheng Z50 Monkey – 2006",
     "art": "/assets/print-v1/jincheng-z50-monkey-2006-small-text-v1.webp",
