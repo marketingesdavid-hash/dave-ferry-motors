@@ -3,8 +3,8 @@ window.DFM_CATALOG=[
   {
     "key": "zundapp-no-49",
     "title": "Zündapp – No. 49",
-    "art": "/assets/print-v1/zundapp-no-49.webp",
-    "print": "/assets/print-v1/zundapp-no-49.png",
+    "art": "/assets/print-v1/zundapp-no-49-small-text-v1.webp",
+    "print": "/assets/print-v1/zundapp-no-49-small-text-v1.png",
     "info": "ZÜNDAPP – No. 49",
     "story": "Green and silver Zündapp No. 49, illustrated from our own exhibition footage. Distinctive drilled frame, exposed horizontally opposed four-cylinder engine, spoked wheels, sprung saddle and white number plates. Exact model, build date and displacement remain unconfirmed.",
     "fullPrint": true,
@@ -13,8 +13,8 @@ window.DFM_CATALOG=[
     "brand": "Zündapp",
     "model": "No. 49 custom",
     "year": null,
-    "videoUrl": null,
-    "publishedAt": "2026-12-09T12:00:00Z",
+    "videoUrl": "https://www.tiktok.com/@dawe.ferry.motors/video/7717262268852981014",
+    "publishedAt": "2026-12-09T11:19:01Z",
     "garments": [
       "tshirt",
       "hoodie"
