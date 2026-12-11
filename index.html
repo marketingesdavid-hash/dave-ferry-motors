@@ -164,20 +164,27 @@ body[data-product] .dfm3-zoom-trigger .dfm3-art{max-height:420px}
 .dfm-intro-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.25rem;margin-top:1.2rem}
 .dfm-contact-email{overflow-wrap:anywhere}
 </style>
+<style>
+.dfm-garage-hero{position:relative;isolation:isolate;min-height:clamp(580px,57vw,850px);display:flex;align-items:center;overflow:hidden;background:#1a1b17}
+.dfm-garage-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.dfm-garage-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,16,12,.9),rgba(13,16,12,.55) 30%,transparent 57%);z-index:-1}
+.dfm-garage-content{padding-block:3rem}.dfm-garage-content h1{font-family:'League Spartan',system-ui,sans-serif;font-size:clamp(2.4rem,4.2vw,4.2rem);line-height:1.04;max-width:12ch;letter-spacing:-.035em;margin:.7rem 0 1.2rem}.dfm-garage-content h1 span{color:#a2d49c}.dfm-garage-content>p{max-width:31ch}.dfm-garage-content .dfm-intro-actions{max-width:350px}.dfm-hero-caption{font-size:.8rem;color:#d0c8b7;margin-top:1.4rem}
+@media(max-width:700px){.dfm-garage-hero{display:block;min-height:0;padding-top:68vw}.dfm-garage-photo{height:68vw;object-position:72% center}.dfm-garage-hero::before{background:linear-gradient(0deg,#151613 0%,transparent 30%)}.dfm-garage-content{padding-block:1rem 2rem}.dfm-garage-content h1{max-width:22ch;font-size:2.4rem}.dfm-garage-content>p{max-width:48ch}}
+</style>
 </head>
 <body><svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><symbol id="facebook" viewBox="0 0 24 24"><path d="M14 22v-9h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.4A24 24 0 0 0 15 1c-3 0-5 1.8-5 5v3H7v4h3v9z"></path></symbol><symbol id="instagram" viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"></path></symbol><symbol id="youtube" viewBox="0 0 24 24"><path d="M23 7s-.2-1.6-.9-2.3C21.2 3.8 20.3 3.8 20 3.7 17.1 3.5 12 3.5 12 3.5s-5.1 0-8 .2c-.3.1-1.2.1-2.1 1C1.2 5.4 1 7 1 7s-.3 1.9-.3 3.8v2.4C.7 15.1 1 17 1 17s.2 1.6.9 2.3c.9.9 2.1.9 2.6 1 1.8.2 7.5.2 7.5.2s5.1 0 8-.2c.3-.1 1.2-.1 2.1-1 .7-.7.9-2.3.9-2.3s.3-1.9.3-3.8v-2.4C23.3 8.9 23 7 23 7zM9.5 16V8l7 4-7 4z"></path></symbol><symbol id="tiktok" viewBox="0 0 24 24"><path d="M16 2h-4v13a3 3 0 1 1-3-3c.4 0 .7 0 1 .2V8.1A7 7 0 1 0 16 15V8a9 9 0 0 0 5 1.5v-4A5 5 0 0 1 16 2z"></path></symbol></svg>
 <header><div class="wrap"><a class="brand" href="#top">Dave Ferry Motors</a><nav aria-label="Main navigation"><a href="#latest-design">Shop</a><a href="#all-designs">All designs</a><a href="#videos">Videos</a><a href="#music">Music</a><a href="#stories">Stories</a><a href="#gear">Gear</a><a href="#patches">Patches</a><a href="#partners">Partners</a><a href="#contact">Contact</a></nav></div></header>
 <main id="top">
-<section class="wrap dfm-intro" aria-labelledby="dfm-intro-title">
-  <p class="eyebrow">Motorcycle films &amp; original apparel</p>
-  <h1 id="dfm-intro-title">Motorcycle stories, on screen and on a T-shirt</h1>
-  <p>Dave Ferry Motors films the bikes, builds and riders behind motorcycle culture and turns standout machines into original apparel designs.</p>
-  <p>We work with motorcycle brands, gear makers and dealers to show products in use and give riders a direct way to explore them.</p>
-  <div class="dfm-intro-actions">
-    <a class="button" href="#partners">Partner with us</a>
-    <a href="#latest-design">Explore the latest T-shirt design</a>
-  </div>
+<section class="dfm-garage-hero" aria-labelledby="dfm-intro-title">
+ <img class="dfm-garage-photo" src="/assets/dfm-garage-hero.webp" width="1672" height="941" fetchpriority="high" alt="Jake in a grey motorcycle T-shirt and Sophie in a white motorcycle T-shirt beside their matching motorcycles in a garage">
+ <div class="wrap dfm-garage-content"><p class="eyebrow">Dave Ferry Motors · Original apparel</p>
+ <h1 id="dfm-intro-title">Motorcycle T-shirts &amp; hoodies.<br><span>Inspired by real machines.</span></h1>
+ <p>Discover original designs inspired by the motorcycles in our films. Choose your bike, garment and colour.</p>
+ <div class="dfm-intro-actions"><a class="button" href="#latest-design">Choose your motorcycle design</a><a href="#partners">Partner with us ↗</a></div>
+ <p class="dfm-hero-caption">From the film to your favourite T-shirt.</p></div>
 </section>
+
+
 
 
 <style>
