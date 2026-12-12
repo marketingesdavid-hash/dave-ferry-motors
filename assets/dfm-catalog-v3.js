@@ -1,6 +1,60 @@
 /* Newest first; dates, prices and partner IDs stay null until confirmed. */
 window.DFM_CATALOG=[
   {
+    "key": "big-dog-k9-2007",
+    "title": "Big Dog K9 – 2007",
+    "art": "/assets/print-v1/big-dog-k9-2007-small-text-v1.webp",
+    "print": "/assets/print-v1/big-dog-k9-2007-small-text-v1.png",
+    "info": "BIG DOG K9 – 2007 · BIKETECH BELGIUM · 1,340 CC H-D EVOLUTION",
+    "story": "Red metalflake 2007 Big Dog K9 custom chopper, customised by Biketech in Belgium. The exhibition card and source film confirm a 1,340 cc H-D Evolution engine, Baker six-speed gearbox, SuperTrapp exhaust, 21-inch front wheel, 18-inch rear wheel with a 240 mm tyre, Softail rear suspension and a stretched fuel tank.",
+    "fullPrint": true,
+    "id": "DFM-BIG-DOG-K9-2007",
+    "slug": "big-dog-k9-2007",
+    "brand": "Big Dog",
+    "model": "K9",
+    "year": 2007,
+    "videoUrl": "https://www.tiktok.com/@dawe.ferry.motors/video/7718313091871673622",
+    "publishedAt": "2026-12-12T07:16:45Z",
+    "garments": ["tshirt", "hoodie"],
+    "colors": ["black", "white", "gray", "khaki", "burgundy"],
+    "sizes": ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
+    "sizesConfirmed": false,
+    "prices": {"tshirt": "€24.99", "hoodie": "€39.90", "crewneck": "€32.90"},
+    "partner": {"productId": null, "url": null, "verified": false, "variants": null, "referral": null},
+    "status": "enquiry",
+    "colorAvailability": {
+      "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+      "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+    }
+  },
+  {
+    "key": "custom-harley-davidson-red-gold",
+    "title": "Custom Harley-Davidson · Red & Gold",
+    "art": "/assets/print-v1/custom-harley-davidson-red-gold-small-text-v1.webp",
+    "print": "/assets/print-v1/custom-harley-davidson-red-gold-small-text-v1.png",
+    "info": "CUSTOM HARLEY-DAVIDSON · MODEL AND YEAR UNCONFIRMED",
+    "story": "Matt-red custom Harley-Davidson with gold cast wheels and inverted forks, black V-twin engine, sculpted bodywork, an extra-wide rear tyre, diamond-stitched solo saddle and two large polished exhaust silencers. Illustrated from our own source film. The exact model, year and displacement are not confirmed, so they are intentionally omitted.",
+    "fullPrint": true,
+    "id": "DFM-HARLEY-RED-GOLD-CUSTOM",
+    "slug": "custom-harley-davidson-red-gold",
+    "brand": "Harley-Davidson",
+    "model": "Custom",
+    "year": null,
+    "videoUrl": "https://www.tiktok.com/@dawe.ferry.motors/video/7718127174036851990",
+    "publishedAt": "2026-12-11T19:15:17Z",
+    "garments": ["tshirt", "hoodie"],
+    "colors": ["black", "white", "gray", "khaki", "burgundy"],
+    "sizes": ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
+    "sizesConfirmed": false,
+    "prices": {"tshirt": "€24.99", "hoodie": "€39.90", "crewneck": "€32.90"},
+    "partner": {"productId": null, "url": null, "verified": false, "variants": null, "referral": null},
+    "status": "enquiry",
+    "colorAvailability": {
+      "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+      "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+    }
+  },
+  {
     "key": "zundapp-no-49",
     "title": "Zündapp – No. 49",
     "art": "/assets/print-v1/zundapp-no-49-small-text-v1.webp",
@@ -973,3 +1027,4 @@ window.DFM_CATALOG=[
     }
   }
 ];
+
