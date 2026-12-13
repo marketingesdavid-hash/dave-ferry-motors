@@ -3,8 +3,8 @@ window.DFM_CATALOG=[
 {
   "key": "new-imperial-model-23-1939",
   "title": "New Imperial Model 23 – 1939",
-  "art": "/assets/print-v1/new-imperial-model-23-1939-v1.webp",
-  "print": "/assets/print-v1/new-imperial-model-23-1939-v1.png",
+  "art": "/assets/print-v1/new-imperial-model-23-1939-v2.webp",
+  "print": "/assets/print-v1/new-imperial-model-23-1939-v2.png",
   "info": "NEW IMPERIAL MODEL 23 – 1939 · 146 CC SINGLE",
   "story": "Blue-and-gold 1939 New Imperial Model 23 with a 146 cc single-cylinder engine, pressed-steel girder front fork, sprung solo saddle and fishtail exhaust. The exhibition card names Martin Short as owner and builder. Found in a hedge in a farmer’s field in Kent in 1985, the motorcycle underwent a meticulous six-year restoration in Norfolk. Illustrated from our own source footage; specifications and restoration history follow the exhibition information card.",
   "fullPrint": true,
