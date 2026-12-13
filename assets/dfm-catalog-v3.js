@@ -1,5 +1,59 @@
 /* Newest first; dates, prices and partner IDs stay null until confirmed. */
 window.DFM_CATALOG=[
+{
+  "key": "new-imperial-model-23-1939",
+  "title": "New Imperial Model 23 – 1939",
+  "art": "/assets/print-v1/new-imperial-model-23-1939-v1.webp",
+  "print": "/assets/print-v1/new-imperial-model-23-1939-v1.png",
+  "info": "NEW IMPERIAL MODEL 23 – 1939 · 146 CC SINGLE",
+  "story": "Blue-and-gold 1939 New Imperial Model 23 with a 146 cc single-cylinder engine, pressed-steel girder front fork, sprung solo saddle and fishtail exhaust. The exhibition card names Martin Short as owner and builder. Found in a hedge in a farmer’s field in Kent in 1985, the motorcycle underwent a meticulous six-year restoration in Norfolk. Illustrated from our own source footage; specifications and restoration history follow the exhibition information card.",
+  "fullPrint": true,
+  "id": "DFM-NEW-IMPERIAL-23-1939",
+  "slug": "new-imperial-model-23-1939",
+  "brand": "New Imperial",
+  "model": "Model 23",
+  "year": 1939,
+  "videoUrl": null,
+  "publishedAt": null,
+  "garments": [
+    "tshirt",
+    "hoodie"
+  ],
+  "colors": [
+    "black",
+    "white",
+    "gray",
+    "khaki",
+    "burgundy"
+  ],
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+  ],
+  "sizesConfirmed": false,
+  "prices": {
+    "tshirt": "€24.99",
+    "hoodie": "€39.90",
+    "crewneck": "€32.90"
+  },
+  "partner": {
+    "productId": null,
+    "url": null,
+    "verified": false,
+    "variants": null,
+    "referral": null
+  },
+  "status": "enquiry",
+  "colorAvailability": {
+    "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+    "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+  }
+},
   {
     "key": "big-dog-k9-2007",
     "title": "Big Dog K9 – 2007",
