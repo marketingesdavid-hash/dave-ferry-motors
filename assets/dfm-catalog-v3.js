@@ -1,6 +1,60 @@
 /* Newest first; dates, prices and partner IDs stay null until confirmed. */
 window.DFM_CATALOG=[
 {
+  "key": "harley-davidson-shovelhead-1981",
+  "title": "Harley-Davidson Shovelhead – 1981",
+  "art": "/assets/print-v1/harley-davidson-shovelhead-1981-small-text-v1.webp",
+  "print": "/assets/print-v1/harley-davidson-shovelhead-1981-small-text-v1.png",
+  "info": "HARLEY-DAVIDSON SHOVELHEAD – 1981 · 1,340 CC · SWEDISH CHOPPER",
+  "story": "Deep candy-red 1981 Harley-Davidson Shovelhead Swedish-style chopper, built and owned by Dave Janssen in the Netherlands and displayed at the Bigtwin Bikeshow 2026. The exhibition sheet confirms a 1,340 cc Shovelhead V-twin, four-speed gearbox, drag pipes, original frame and swingarm, a front fork 20 inches over stock, a 21-inch front wheel, homemade handlebars and a peanut-style fuel tank. Brown leather seats, whitewall tyres, a tall red sissy bar and skull tank artwork complete the build. Illustrated from our own source video.",
+  "fullPrint": true,
+  "id": "DFM-HARLEY-SHOVELHEAD-1981",
+  "slug": "harley-davidson-shovelhead-1981",
+  "brand": "Harley-Davidson",
+  "model": "Shovelhead Swedish chopper",
+  "year": 1981,
+  "videoUrl": "https://www.tiktok.com/@dawe.ferry.motors/video/7719945987736882454",
+  "publishedAt": "2026-12-16T16:53:13Z",
+  "garments": [
+    "tshirt",
+    "hoodie"
+  ],
+  "colors": [
+    "black",
+    "white",
+    "gray",
+    "khaki",
+    "burgundy"
+  ],
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+  ],
+  "sizesConfirmed": false,
+  "prices": {
+    "tshirt": "€24.99",
+    "hoodie": "€39.90",
+    "crewneck": "€32.90"
+  },
+  "partner": {
+    "productId": null,
+    "url": null,
+    "verified": false,
+    "variants": null,
+    "referral": null
+  },
+  "status": "enquiry",
+  "colorAvailability": {
+    "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+    "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+  }
+},
+{
   "key": "new-imperial-model-23-1939",
   "title": "New Imperial Model 23 – 1939",
   "art": "/assets/print-v1/new-imperial-model-23-1939-v3.webp",
