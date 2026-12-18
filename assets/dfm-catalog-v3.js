@@ -1,6 +1,60 @@
 /* Newest first; dates, prices and partner IDs stay null until confirmed. */
 window.DFM_CATALOG=[
 {
+  "key": "lurquin-et-coudert-1904",
+  "title": "Lurquin et Coudert – 1904",
+  "art": "/assets/print-v1/lurquin-et-coudert-1904-small-text-v1.webp",
+  "print": "/assets/print-v1/lurquin-et-coudert-1904-small-text-v1.png",
+  "info": "LURQUIN ET COUDERT – 1904 · 210 CC SINGLE · 1.75 HP",
+  "story": "Maroon-and-petrol-blue 1904 Lurquin et Coudert, owned by Paul Valkenet and awarded first place in the Classic category at the 2026 Bigtwin Bikeshow & Expo. The source video confirms a 210 cc single-cylinder engine documented at 1.75 horsepower, belt drive to an oversized rear-wheel pulley, starting pedals, no gearbox or clutch, a rigid frame without front or rear suspension, and hand-controlled ignition timing, mixture and lubrication. The brass tank has separate compartments for petrol, oil and the battery. The “215 · Paris–Madrid” marking honours Charles Coudert’s number in the 1903 race; in 2015 Paul completed a 1,550-kilometre tribute journey to Madrid on this motorcycle in fourteen days.",
+  "fullPrint": true,
+  "id": "DFM-LURQUIN-ET-COUDERT-1904",
+  "slug": "lurquin-et-coudert-1904",
+  "brand": "Lurquin et Coudert",
+  "model": "Lurquin et Coudert",
+  "year": 1904,
+  "videoUrl": "https://www.tiktok.com/@dawe.ferry.motors/video/7720249923681193238",
+  "publishedAt": "2026-12-17T12:32:47Z",
+  "garments": [
+    "tshirt",
+    "hoodie"
+  ],
+  "colors": [
+    "black",
+    "white",
+    "gray",
+    "khaki",
+    "burgundy"
+  ],
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+  ],
+  "sizesConfirmed": false,
+  "prices": {
+    "tshirt": "€24.99",
+    "hoodie": "€39.90",
+    "crewneck": "€32.90"
+  },
+  "partner": {
+    "productId": null,
+    "url": null,
+    "verified": false,
+    "variants": null,
+    "referral": null
+  },
+  "status": "enquiry",
+  "colorAvailability": {
+    "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+    "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+  }
+},
+{
   "key": "harley-davidson-shovelhead-1981",
   "title": "Harley-Davidson Shovelhead – 1981",
   "art": "/assets/print-v1/harley-davidson-shovelhead-1981-small-text-v1.webp",
