@@ -1,6 +1,60 @@
 /* Newest first; dates, prices and partner IDs stay null until confirmed. */
 window.DFM_CATALOG=[
 {
+  "key": "suzuki-gt750-1974",
+  "title": "Suzuki GT750 – 1974",
+  "art": "/assets/print-v1/suzuki-gt750-1974-small-text-v1.webp",
+  "print": "/assets/print-v1/suzuki-gt750-1974-small-text-v1.png",
+  "info": "SUZUKI GT750 – 1974 · 738 CC TWO-STROKE TRIPLE · CUSTOM CAFÉ RACER / TRACKER",
+  "story": "Orange, white and black custom 1974 Suzuki GT750 café racer / tracker filmed at the 2026 Bigtwin Bikeshow & Expo. The source video identifies a 738 cc liquid-cooled, three-cylinder two-stroke engine with a five-speed close-ratio gearbox and three racing expansion chambers. The build uses a modified GT750 frame and swingarm, wire-spoke wheels, a ribbed seat, an orange frame with matching wheel accents and outlined tank graphics. Illustrated from our own source video.",
+  "fullPrint": true,
+  "id": "DFM-SUZUKI-GT750-1974",
+  "slug": "suzuki-gt750-1974",
+  "brand": "Suzuki",
+  "model": "GT750 custom café racer / tracker",
+  "year": 1974,
+  "videoUrl": "https://www.tiktok.com/@dawe.ferry.motors/video/7720697136693726486",
+  "publishedAt": "2026-12-18T17:28:13.000Z",
+  "garments": [
+    "tshirt",
+    "hoodie"
+  ],
+  "colors": [
+    "black",
+    "white",
+    "gray",
+    "khaki",
+    "burgundy"
+  ],
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+  ],
+  "sizesConfirmed": false,
+  "prices": {
+    "tshirt": "€24.99",
+    "hoodie": "€39.90",
+    "crewneck": "€32.90"
+  },
+  "partner": {
+    "productId": null,
+    "url": null,
+    "verified": false,
+    "variants": null,
+    "referral": null
+  },
+  "status": "enquiry",
+  "colorAvailability": {
+    "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+    "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+  }
+},
+{
   "key": "lurquin-et-coudert-1904",
   "title": "Lurquin et Coudert – 1904",
   "art": "/assets/print-v1/lurquin-et-coudert-1904-small-text-v1.webp",
