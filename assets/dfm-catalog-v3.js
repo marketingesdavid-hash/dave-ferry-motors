@@ -3,8 +3,8 @@ window.DFM_CATALOG=[
 {
   "key": "suzuki-gt750-1974",
   "title": "Suzuki GT750 – 1974",
-  "art": "/assets/print-v1/suzuki-gt750-1974-small-text-v1.webp",
-  "print": "/assets/print-v1/suzuki-gt750-1974-small-text-v1.png",
+  "art": "/assets/print-v1/suzuki-gt750-1974-small-text-v2.webp",
+  "print": "/assets/print-v1/suzuki-gt750-1974-small-text-v2.png",
   "info": "SUZUKI GT750 – 1974 · 738 CC TWO-STROKE TRIPLE · CUSTOM CAFÉ RACER / TRACKER",
   "story": "Orange, white and black custom 1974 Suzuki GT750 café racer / tracker filmed at the 2026 Bigtwin Bikeshow & Expo. The source video identifies a 738 cc liquid-cooled, three-cylinder two-stroke engine with a five-speed close-ratio gearbox and three racing expansion chambers. The build uses a modified GT750 frame and swingarm, wire-spoke wheels, a ribbed seat, an orange frame with matching wheel accents and outlined tank graphics. Illustrated from our own source video.",
   "fullPrint": true,
