@@ -1,6 +1,60 @@
 /* Newest first; dates, prices and partner IDs stay null until confirmed. */
 window.DFM_CATALOG=[
 {
+  "key": "harley-davidson-fxdx-2003",
+  "title": "Harley-Davidson FXDX – 2003",
+  "art": "/assets/print-v1/harley-davidson-fxdx-2003-small-text-v1.webp",
+  "print": "/assets/print-v1/harley-davidson-fxdx-2003-small-text-v1.png",
+  "info": "HARLEY-DAVIDSON FXDX – 2003 · 1550 CC V-TWIN · CUSTOM BY ROB HINK",
+  "story": "Gloss-black and electric-green custom 2003 Harley-Davidson FXDX, built and owned by Rob Hink from the Netherlands and filmed at the 2026 Bigtwin Bikeshow & Expo. The source video and show card identify a 1,550 cc V-twin with a five-speed gearbox. The fuel tank, handlebars and high-mounted exhaust are handmade; the frame, swingarm and front fork remain standard. Its verified details include a yellow headlight, wire-spoke wheels, fork gaiters, a sculpted grey solo seat, exposed rear shocks, a large silver air filter, heat-wrapped pipes and green number-one side panel. Illustrated from our own source video.",
+  "fullPrint": true,
+  "id": "DFM-HARLEY-DAVIDSON-FXDX-2003",
+  "slug": "harley-davidson-fxdx-2003",
+  "brand": "Harley-Davidson",
+  "model": "FXDX custom",
+  "year": 2003,
+  "videoUrl": "https://www.tiktok.com/@dawe.ferry.motors/video/7721445539417525526",
+  "publishedAt": "2026-12-20T17:52:21.000Z",
+  "garments": [
+    "tshirt",
+    "hoodie"
+  ],
+  "colors": [
+    "black",
+    "white",
+    "gray",
+    "khaki",
+    "burgundy"
+  ],
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+  ],
+  "sizesConfirmed": false,
+  "prices": {
+    "tshirt": "€24.99",
+    "hoodie": "€39.90",
+    "crewneck": "€32.90"
+  },
+  "partner": {
+    "productId": null,
+    "url": null,
+    "verified": false,
+    "variants": null,
+    "referral": null
+  },
+  "status": "enquiry",
+  "colorAvailability": {
+    "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+    "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+  }
+},
+{
   "key": "suzuki-gt750-1974",
   "title": "Suzuki GT750 – 1974",
   "art": "/assets/print-v1/suzuki-gt750-1974-small-text-v2.webp",
