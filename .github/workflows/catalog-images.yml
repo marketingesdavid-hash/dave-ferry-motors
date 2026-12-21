@@ -1,0 +1,28 @@
+name: Catalogue image integrity
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/**'
+      - 'scripts/verify-catalog-images.py'
+      - '.github/workflows/catalog-images.yml'
+  pull_request:
+    paths:
+      - 'assets/**'
+      - 'scripts/verify-catalog-images.py'
+      - '.github/workflows/catalog-images.yml'
+permissions:
+  contents: read
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: python scripts/verify-catalog-images.py
