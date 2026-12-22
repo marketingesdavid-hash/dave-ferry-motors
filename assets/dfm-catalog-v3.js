@@ -1,6 +1,60 @@
 /* Newest first; dates, prices and partner IDs stay null until confirmed. */
 window.DFM_CATALOG=[
 {
+  "key": "indian-scout-custom-2019",
+  "title": "Indian Scout Custom – 2019",
+  "art": "/assets/print-v1/indian-scout-custom-2019-small-text-v1.webp",
+  "print": "/assets/print-v1/indian-scout-custom-2019-small-text-v1.png?v=20261222a",
+  "info": "INDIAN SCOUT CUSTOM – 2019 · 1133 CC V-TWIN · SIX-SPEED",
+  "story": "Gloss-black 2019 Indian Scout Custom, built and owned by Dylan van Oort in the Netherlands and filmed at the 2026 Bigtwin Bikeshow & Expo. The source video and show card identify a 1,133 cc V-twin with a six-speed gearbox, Freedom Performance exhaust, original Indian frame and fuel tank, custom swingarm, Aprilia RSV Mille front fork, Harley-Davidson Street Glide front wheel, custom 240 rear-wheel setup and CPC Custom handlebars. Its gold Indian tank lettering, low grey solo seat, black-and-silver engine, tall handlebars, broad rear tyre and sweeping exhaust define the build. Illustrated from our own source video.",
+  "fullPrint": true,
+  "id": "DFM-INDIAN-SCOUT-CUSTOM-2019",
+  "slug": "indian-scout-custom-2019",
+  "brand": "Indian",
+  "model": "Scout Custom",
+  "year": 2019,
+  "videoUrl": "https://www.tiktok.com/@dawe.ferry.motors/video/7721852056880942358",
+  "publishedAt": "2026-12-21T20:09:51.000Z",
+  "garments": [
+    "tshirt",
+    "hoodie"
+  ],
+  "colors": [
+    "black",
+    "white",
+    "gray",
+    "khaki",
+    "burgundy"
+  ],
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+  ],
+  "sizesConfirmed": false,
+  "prices": {
+    "tshirt": "€24.99",
+    "hoodie": "€39.90",
+    "crewneck": "€32.90"
+  },
+  "partner": {
+    "productId": null,
+    "url": null,
+    "verified": false,
+    "variants": null,
+    "referral": null
+  },
+  "status": "enquiry",
+  "colorAvailability": {
+    "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+    "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+  }
+},
+{
   "key": "harley-davidson-fxdx-2003",
   "title": "Harley-Davidson FXDX – 2003",
   "art": "/assets/print-v1/harley-davidson-fxdx-2003-small-text-v1.webp",
