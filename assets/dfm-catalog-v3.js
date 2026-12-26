@@ -1,6 +1,60 @@
 /* Newest first; dates, prices and partner IDs stay null until confirmed. */
 window.DFM_CATALOG=[
 {
+  "key": "harley-davidson-breakout-rev-falcon-2016",
+  "title": "Harley-Davidson Breakout · Fangster Rev Falcon – 2016",
+  "art": "/assets/print-v1/harley-davidson-breakout-rev-falcon-2016-small-text-v1.webp",
+  "print": "/assets/print-v1/harley-davidson-breakout-rev-falcon-2016-small-text-v1.png",
+  "info": "HARLEY-DAVIDSON SOFTAIL BREAKOUT · 2016 · FANGSTER REV FALCON (2025)",
+  "story": "Fangster built the 2025 Rev Falcon with Motorcycle Storehouse on a 2016 Harley-Davidson Softail Breakout, according to the builder. The Houten footage shows the blue and metallic grey paintwork, angular LED headlight cowl, black V-twin, low solo saddle and custom twin exhaust. Illustrated from our own source video.",
+  "fullPrint": true,
+  "id": "DFM-HARLEY-DAVIDSON-BREAKOUT-REV-FALCON-2016",
+  "slug": "harley-davidson-breakout-rev-falcon-2016",
+  "brand": "Harley-Davidson",
+  "model": "Softail Breakout · Fangster Rev Falcon",
+  "year": 2016,
+  "videoUrl": "https://www.tiktok.com/@dawe.ferry.motors/video/7723429693956869398",
+  "publishedAt": "2026-12-26T02:12:29.000Z",
+  "garments": [
+    "tshirt",
+    "hoodie"
+  ],
+  "colors": [
+    "black",
+    "white",
+    "gray",
+    "khaki",
+    "burgundy"
+  ],
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+  ],
+  "sizesConfirmed": false,
+  "prices": {
+    "tshirt": "€24.99",
+    "hoodie": "€39.90",
+    "crewneck": "€32.90"
+  },
+  "partner": {
+    "productId": null,
+    "url": null,
+    "verified": false,
+    "variants": null,
+    "referral": null
+  },
+  "status": "enquiry",
+  "colorAvailability": {
+    "khaki": "preview; availability and exact shade subject to SP Print confirmation",
+    "burgundy": "preview; availability and exact shade subject to SP Print confirmation"
+  }
+},
+{
   "key": "indian-scout-custom-2019",
   "title": "Indian Scout Custom – 2019",
   "art": "/assets/print-v1/indian-scout-custom-2019-small-text-v1.webp",
